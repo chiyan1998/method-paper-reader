@@ -1,0 +1,13 @@
+# 系统垃圾
+.DS_Store
+__pycache__/
+*.pyc
+
+# 第三方版权材料：论文原文 PDF 与补充材料（见 README「未入库的第三方材料」）
+assets/*.pdf
+
+# 第三方复现包（代码 + 数据）：体积大且受期刊分发条款约束，不随仓库分发
+assets/*.zip
+assets/Fu2026Files/
+assets/Benoit - AJPS - LLM files/
+assets/Hazlett-Post-treatment problems/

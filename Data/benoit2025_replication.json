@@ -1,0 +1,348 @@
+{
+  "schema_version": "1.0",
+  "citekey": "benoit2025",
+  "title": "Using large language models to analyze political texts through natural language understanding",
+  "authors": [
+    "Benoit, Kenneth",
+    "De Marchi, Scott",
+    "Laver, Conor",
+    "Laver, Michael",
+    "Ma, Jinshuai"
+  ],
+  "year": 2025,
+  "venue": "American Journal of Political Science",
+  "note_link": "Benoit_2025_LLM_方法论阅读笔记",
+  "proof_link": "Benoit_2025_LLM_方法论阅读笔记#证明附录",
+  "mode": "partial",
+  "mode_rationale": "复现包的关键限制：**LLM API 调用本身不可复现**（商用 LLM 随时间演化）。作者提供 LLM 输出 .rds 数据 + Rmd 脚本生成结果表/图。本次在 /tmp/benoit2025_run 副本上**真实 knit 8 个主 Rmd**（Table_3–7 + Figure_1–3，全部 exit 0，合计 147 s），输出与原文逐项一致；SI Rmd 本次未跑（上一版声称已跑、无磁盘证据，已撤正）；原始 LLM 调用保持 skipped。",
+  "package_size_mb": 5,
+  "overview": {
+    "source": "用户附",
+    "source_url": "https://doi.org/10.7910/DVN/XY1FFE (Harvard Dataverse)",
+    "package_root": "assets/Benoit - AJPS - LLM files（运行在 /tmp/benoit2025_run 副本）",
+    "scan_summary": {
+      "total_files": 30,
+      "languages_detected": [
+        "R"
+      ],
+      "has_data": true,
+      "master_candidates": [
+        "Table_3.Rmd",
+        "Table_4.Rmd",
+        "Table_5.Rmd",
+        "Table_6.Rmd",
+        "Table_7.Rmd"
+      ],
+      "note": "ls 实数 30，与上一版一致。"
+    },
+    "directory_tree": "Benoit - AJPS - LLM files/          # 文件在根目录（无 data/ 子目录；上一版 illustration data 字段的 data/ 前缀已撤正）\n├── README.txt                       # 复现说明 + 作者测试环境矩阵\n├── Codebook.pdf\n├── Table_3.Rmd ~ Table_7.Rmd        # 5 个主表 Rmd（本次全部 knit）\n├── Figure_1.Rmd ~ Figure_3.Rmd      # 3 个主图 Rmd（本次全部 knit）\n├── SI_A_Table_A1.Rmd 等 6 个 SI Rmd  # 本次**未**运行\n├── data_llms_all_reported.rds       # 主 LLM 评分（作者原始调用产物）\n├── data_llms_all_replication.rds    # 作者第二次 LLM 评分\n├── data_llms_all_openweight.rds     # open-weight LLM 评分\n├── data_experts.rda / data_mp.rda   # 专家 benchmark / Manifesto Project\n├── data_bl_detail.rda / data_kluwer_logscores.rda\n├── data_masked.csv\n└── SI_B_*.dta 等 Stata 数据",
+    "data_flow_diagram": "graph LR\n    A[原始 manifestos] -->|GPT-4o/Claude/Gemini 原始调用, 不可复现| B[LLM scores .rds]\n    C[专家 survey] --> D[experts benchmark .rda]\n    B --> E[ensemble means]\n    D --> E\n    E --> F[Table 3-7 / Figure 1-3 本次 knit]\n    G[MP data / Kluwer] --> F",
+    "run_order": [
+      {
+        "step": 1,
+        "script": "Table_3.Rmd",
+        "produces": "Table_3.md/.html（knit exit 0）",
+        "executed": true
+      },
+      {
+        "step": 2,
+        "script": "Table_4.Rmd",
+        "produces": "Table_4.md/.html（exit 0）",
+        "executed": true
+      },
+      {
+        "step": 3,
+        "script": "Table_5.Rmd",
+        "produces": "Table_5.md/.html（exit 0）",
+        "executed": true
+      },
+      {
+        "step": 4,
+        "script": "Table_6.Rmd",
+        "produces": "Table_6.md/.html（exit 0）",
+        "executed": true
+      },
+      {
+        "step": 5,
+        "script": "Table_7.Rmd",
+        "produces": "Table_7.md/.html（exit 0）",
+        "executed": true
+      },
+      {
+        "step": 6,
+        "script": "Figure_1.Rmd ~ Figure_3.Rmd",
+        "produces": "Figure_1–3.md/.html + *_files/ 图（exit 0）",
+        "executed": true
+      },
+      {
+        "step": 7,
+        "script": "SI_*.Rmd（6 个）",
+        "produces": "SI 表/图",
+        "executed": false,
+        "skip_reason": "本次未运行。上一版 reported executed:true 但磁盘无 SI knit 产物，已撤正。"
+      },
+      {
+        "step": 8,
+        "script": "(原始 LLM API 调用)",
+        "produces": "LLM scores .rds",
+        "executed": false,
+        "skip_reason": "商用 LLM API 调用本身不可复现"
+      }
+    ]
+  },
+  "environment": {
+    "os": "macOS 26.6.2（Darwin 25.6.0；上一版「macOS 14.5」为模板填充，已撤正）",
+    "language": "R",
+    "language_version": "4.5.3 Patched（作者 README 测试矩阵为 R 4.5.1；上一版「R 4.3.1」失实，已撤正）",
+    "packages": [
+      {
+        "name": "dplyr",
+        "version": "1.1.4",
+        "required": true
+      },
+      {
+        "name": "ggplot2",
+        "version": "3.5.2",
+        "required": true
+      },
+      {
+        "name": "haven",
+        "version": "2.5.5",
+        "required": true
+      },
+      {
+        "name": "irr",
+        "version": "0.85",
+        "required": true,
+        "note": "本次补装（作者测试 0.84.1）"
+      },
+      {
+        "name": "purrr",
+        "version": "1.1.0",
+        "required": true
+      },
+      {
+        "name": "stringr",
+        "version": "1.6.0",
+        "required": true
+      },
+      {
+        "name": "tibble",
+        "version": "3.3.0",
+        "required": true
+      },
+      {
+        "name": "tidyr",
+        "version": "1.3.1",
+        "required": true
+      },
+      {
+        "name": "writexl",
+        "version": "1.5.4",
+        "required": true
+      },
+      {
+        "name": "knitr",
+        "version": "1.50",
+        "required": true
+      },
+      {
+        "name": "rmarkdown",
+        "version": "2.29",
+        "required": true
+      }
+    ],
+    "isolation": "全局 R 4.5.3；本次补装 pacman 0.5.1 / irr 0.85 / randomizr 2.0.1",
+    "random_seed": "无（8 个主 Rmd 为确定性数据汇总，无随机步骤）",
+    "runtime_minutes": 2.5
+  },
+  "simulation_results": [],
+  "illustration_results": [
+    {
+      "name": "Table 3（LLM ensemble vs 专家 benchmark 相关性上界，6 议题）",
+      "priority": "primary",
+      "status": "success",
+      "script": "Table_3.Rmd",
+      "data": "data_llms_all_reported.rds, data_experts.rda",
+      "output": "Table_3.md（knit 产物；渲染为 Attachments/benoit2025/table3_repro.png）",
+      "comparison": {
+        "match": "完全一致",
+        "diff_reason": "无差异——knit 输出与原文第 7 页 Table 3 逐项一致：Economic .88 [.85,.90]、Social .91 [.89,.93]、Immigration .88 [.86,.91]、EU .95 [.93,.96]、Environment .84 [.82,.87]、Decentralization .78 [.74,.82]"
+      },
+      "notes": "LLM 调用本身不可复现——本条复现的是「给定作者 .rds 输出后的汇总与上界计算」。",
+      "figures": [
+        {
+          "file": "Attachments/benoit2025/table3_repro.png",
+          "caption": "本次 knit 的 Table 3：人类复现上界（split-sample 专家相关），与原文逐项一致。",
+          "source": "本次复现产出"
+        },
+        {
+          "file": "Attachments/benoit2025/table3_shot.png",
+          "caption": "原文第 7 页 Table 3 截图（对照用）。",
+          "source": "原文截图"
+        }
+      ]
+    },
+    {
+      "name": "Table 4（missingness：各 LLM 返回「missing」比例）",
+      "priority": "primary",
+      "status": "success",
+      "script": "Table_4.Rmd",
+      "data": "data_llms_all_reported.rds",
+      "output": "Table_4.md（渲染为 table4_repro.png）",
+      "comparison": {
+        "match": "完全一致",
+        "diff_reason": "无差异——与原文第 11 页 Table 4 逐项一致：Overall .21/.09/.16（Claude 3.5 / GPT-4o / Gemini 1.5 pro）；GPT-4o missingness 系统性更低"
+      },
+      "notes": "",
+      "figures": [
+        {
+          "file": "Attachments/benoit2025/table4_repro.png",
+          "caption": "本次 knit 的 Table 4：missing score 比例，与原文逐项一致。",
+          "source": "本次复现产出"
+        },
+        {
+          "file": "Attachments/benoit2025/table4_shot.png",
+          "caption": "原文第 11 页 Table 4 截图（对照用）。",
+          "source": "原文截图"
+        }
+      ]
+    },
+    {
+      "name": "Table 5（LLM 评分信度：intra/inter-LLM ICC 与 Kripp α）",
+      "priority": "primary",
+      "status": "success",
+      "script": "Table_5.Rmd",
+      "data": "data_llms_all_reported.rds",
+      "output": "Table_5.md（渲染为 table5_repro.png）",
+      "comparison": {
+        "match": "完全一致",
+        "diff_reason": "无差异——与原文第 12 页 Table 5 逐项一致：前四议题 ICC ≥ .90；Environment .80/.79/.76/.74；Decentralization .66/.62/.69/.57；Overall .91/.90"
+      },
+      "notes": "",
+      "figures": [
+        {
+          "file": "Attachments/benoit2025/table5_repro.png",
+          "caption": "本次 knit 的 Table 5：信度系数，与原文逐项一致。",
+          "source": "本次复现产出"
+        },
+        {
+          "file": "Attachments/benoit2025/table5_shot.png",
+          "caption": "原文第 12 页 Table 5 截图（对照用）。",
+          "source": "原文截图"
+        }
+      ]
+    },
+    {
+      "name": "Table 6（reproduction & replication：二次 ensemble 与 open-weight 模型）",
+      "priority": "primary",
+      "status": "success",
+      "script": "Table_6.Rmd",
+      "data": "data_llms_all_reported.rds, data_llms_all_replication.rds, data_llms_all_openweight.rds, data_experts.rda",
+      "output": "Table_6.md（渲染为 table6_repro.png）",
+      "comparison": {
+        "match": "完全一致",
+        "diff_reason": "无差异——与原文第 13 页 Table 6 逐项一致：second ensemble .97/.97/.96/.98/.92/.69；replication vs reported .87/.90/.89/.91/.76/.40；open-weight ensemble .95/.95/.93/.96/.92/.78"
+      },
+      "notes": "replication 列用作者第二次 LLM 调用 .rds（非本次新调用）。",
+      "figures": [
+        {
+          "file": "Attachments/benoit2025/table6_repro.png",
+          "caption": "本次 knit 的 Table 6：reproduction/replication 相关矩阵，与原文逐项一致。",
+          "source": "本次复现产出"
+        },
+        {
+          "file": "Attachments/benoit2025/table6_shot.png",
+          "caption": "原文第 13 页 Table 6 截图（对照用）。",
+          "source": "原文截图"
+        }
+      ]
+    },
+    {
+      "name": "Table 7（coalition 预测效度：LLM vs Klüver/MP 落在成员区间内比例）",
+      "priority": "primary",
+      "status": "success",
+      "script": "Table_7.Rmd",
+      "data": "data_llms_all_reported.rds, data_kluwer_logscores.rda",
+      "output": "Table_7.md（渲染为 table7_repro.png）",
+      "comparison": {
+        "match": "完全一致",
+        "diff_reason": "无差异——与原文第 15 页 Table 7 逐项一致：LLM in-bounds .76/.75/.53/.57/.78/.43（overall .64）vs MP .36/.45/.14/.45/.18/.61（overall .38）"
+      },
+      "notes": "",
+      "figures": [
+        {
+          "file": "Attachments/benoit2025/table7_repro.png",
+          "caption": "本次 knit 的 Table 7：LLM 0.43–0.78 vs MP 0.14–0.61，与原文逐项一致。",
+          "source": "本次复现产出"
+        },
+        {
+          "file": "Attachments/benoit2025/table7_shot.png",
+          "caption": "原文第 15 页 Table 7 截图（对照用）。",
+          "source": "原文截图"
+        }
+      ]
+    },
+    {
+      "name": "Figures 1–3（LLM vs 专家散点 / MP boxplot / 三源密度）",
+      "priority": "primary",
+      "status": "success",
+      "script": "Figure_1.Rmd ~ Figure_3.Rmd",
+      "data": "data_llms_all_reported.rds, data_experts.rda, data_mp.rda",
+      "output": "Figure_1–3.md + *_files/（渲染为 figure1–3_repro.png）",
+      "comparison": {
+        "match": "近似一致",
+        "diff_reason": "散点/密度图由同 .rds 确定性生成；Figure 1 面板 r 标注 .87/.92/.89/.91/.82/.49 与原文第 8 页一致；图形渲染因 ggplot2 版本（3.5.2 vs 作者 3.4.x）有主题差异"
+      },
+      "notes": "",
+      "figures": [
+        {
+          "file": "Attachments/benoit2025/figure1_repro.png",
+          "caption": "本次 knit 的 Figure 1：LLM ensemble vs 专家均值散点（r .87–.92，Decentralization .49）。",
+          "source": "本次复现产出"
+        },
+        {
+          "file": "Attachments/benoit2025/figure1_shot.png",
+          "caption": "原文第 8 页 Figure 1 截图（对照用）。",
+          "source": "原文截图"
+        },
+        {
+          "file": "Attachments/benoit2025/figure2_repro.png",
+          "caption": "本次 knit 的 Figure 2：MP per301/per302 分布——几乎无 manifesto 倡导去中心化。",
+          "source": "本次复现产出"
+        },
+        {
+          "file": "Attachments/benoit2025/figure2_shot.png",
+          "caption": "原文第 9 页 Figure 2 截图（对照用）。",
+          "source": "原文截图"
+        },
+        {
+          "file": "Attachments/benoit2025/figure3_repro.png",
+          "caption": "本次 knit 的 Figure 3：LLM/专家/MP 三源密度对比。",
+          "source": "本次复现产出"
+        },
+        {
+          "file": "Attachments/benoit2025/figure3_shot.png",
+          "caption": "原文第 10 页 Figure 3 截图（对照用）。",
+          "source": "原文截图"
+        }
+      ]
+    }
+  ],
+  "overall_assessment": {
+    "summary": "本次**真实 knit 8 个主 Rmd**（exit 0，147 s）：Table 3–7 数字与原文逐项一致，Figures 1–3 面板标注一致（渲染主题因 ggplot2 版本略异）。复现包核心限制仍是**原始 LLM API 调用不可复现**——本次复现的是「给定作者 .rds 后的汇总管线」。上一版「SI Rmd 已跑」无磁盘证据已撤正（SI 本次仍未跑）；环境块模板填充（macOS 14.5 / R 4.3.1 / seed 12345）已按本机真实值撤正。",
+    "verdict": "部分复现成功",
+    "limitations": [
+      "原始 LLM API 调用无法重跑（商用 LLM 演化）",
+      "SI 6 个 Rmd 本次未运行（Table B5–B7、C1–C3、D1、E1、I1 未核验）",
+      "Open-weight LLM 复现需要本地 GPU（DeepSeek-V3 671B ~140 GB VRAM）",
+      "完整复现需要商用 LLM API 访问 + 200+ 美元/月 费用"
+    ],
+    "improvements_suggested": [
+      "如能提供当年使用的 GPT-4o / Claude 3.5 快照的 model hash，可以加强可复现性",
+      "建议作者未来发表时同时提供 open-weight LLM 作为 baseline，让读者可本地复现"
+    ]
+  },
+  "created": "2026-08-27",
+  "updated": "2026-08-28"
+}

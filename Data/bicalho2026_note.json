@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "citekey": "bicalho2026",
+  "title": "The Power of Prognosis: Improving Covariate Balance Tests with Outcome Information",
+  "title_zh": "预后能力（Prognosis）的力量：利用结果信息改进协变量平衡检验",
+  "authors": [
+    "Bicalho, Clara",
+    "Bouyamourn, Adam",
+    "Dunning, Thad"
+  ],
+  "year": 2026,
+  "venue": "Political Analysis",
+  "doi": "10.1017/pan.2026.10050",
+  "url": "https://doi.org/10.1017/pan.2026.10050",
+  "methods": [
+    "因果推断",
+    "协变量平衡检验",
+    "自然实验",
+    "回归不连续设计",
+    "预后分数",
+    "自助法"
+  ],
+  "contribution_focus": [
+    "new_method",
+    "new_process"
+  ],
+  "tags": [
+    "协变量平衡",
+    "自然实验",
+    "如同随机",
+    "预后分数",
+    "政治学方法论",
+    "回归不连续"
+  ],
+  "status": "已读",
+  "rating": 4,
+  "abstract": {
+    "zh": "学者们经常使用协变量平衡检验（covariate balance test）来检验自然实验（natural experiment）及相关设计的有效性。然而，当测量的协变量与潜在结果无关时，平衡检验对关键识别条件没有信息量。本文证明这种协变量平衡检验可能得出错误结论。为构建更强的检验，研究者应识别对潜在结果有联合预测力的协变量；正式测量和报告协变量的预后能力；并在检验中优先考虑最有信息量的单个变量。本文在 Hansen (2008) 的预后分数（prognostic score）研究基础上，开发了加权重采样自助法（bootstrap）协变量平衡检验。本文将该方法扩展到回归不连续设计，并用仿真比较基于线性回归和更灵活方法（包括机器学习（machine learning，ML））的加权方法。结果展示了预后能力加权如何避免假阴性和假阳性。",
+    "en": "Scholars frequently use covariate balance tests to test the validity of natural experiments and related designs. Unfortunately, when measured covariates are unrelated to potential outcomes, balance is uninformative about key identification conditions. We show that balance tests can then lead to erroneous conclusions. To build stronger tests, researchers should identify covariates that are jointly predictive of potential outcomes; formally measure and report covariate prognosis; and prioritize the most individually informative variables in tests. Building on prior research on prognostic scores, we develop bootstrap balance tests that upweight covariates associated with the outcome."
+  },
+  "keywords": [
+    {
+      "zh": "协变量平衡检验",
+      "en": "covariate balance tests"
+    },
+    {
+      "zh": "安慰剂结果",
+      "en": "placebo outcomes"
+    },
+    {
+      "zh": "自然实验",
+      "en": "natural experiments"
+    },
+    {
+      "zh": "如同随机",
+      "en": "as-if random"
+    },
+    {
+      "zh": "回归不连续设计",
+      "en": "regression discontinuity"
+    },
+    {
+      "zh": "预后分数",
+      "en": "prognostic score"
+    }
+  ],
+  "field": "政治学方法论研究中协变量平衡检验的改进，属于因果识别 + 评估方法文献谱系。",
+  "motivation": "在自然实验和准实验设计中，研究者广泛使用协变量平衡检验来评估如同随机（as-if random）假设（处理分配与潜在结果条件独立）。直观逻辑是：若处理由\"抛硬币\"决定，则预处理协变量（pre-treatment covariates）和安慰剂结果（placebo outcomes）在处理组与对照组应有相同分布。一个不显著的协变量-处理关联被解读为支持如同随机，一个显著的关联则被解读为质疑设计。\n\n但这一做法存在根本缺陷：**当测量的协变量与潜在结果无关时，平衡检验对如同随机完全没有信息量**。如果研究者测量的是身高、出生月份、眼睛颜色等与潜在结果无关的变量，那么这些变量在两组之间\"平衡\"或\"不平衡\"对如同随机都不提供信息——因为即便如同随机不成立，与潜在结果无关的变量在两组间也可能是平衡的。\n\n本文的实证调查发现：在政治学顶刊已发表的自然实验、随机实验、回归不连续设计中，（1）协变量的预后能力（与潜在结果的预测关系）几乎从未被测量；（2）检验中协变量的整体预后能力在不同研究中差异很大，且常常很弱；（3）在同一研究中，单个协变量的预后能力差异也很大。\n\n这意味着当前顶刊中的协变量平衡检验在很多情形下是低功效的——既不能可靠地拒绝如同随机（当它假时），也不能可靠地接受它（当它真时）。",
+  "research_question": "如何在自然实验、随机实验、回归不连续设计中构建更有信息量的协变量平衡检验，使研究者能够可靠地评估如同随机（连续性）假设？具体而言，如何利用潜在结果信息来加权协变量？",
+  "literature_review": "协变量平衡检验的文献沿四条脉络展开。\n\n第一条是**标准平衡表**（standard balance tables；Caughey, Dafoe, Seawright 2017；Eggers, Tuñón, Dafoe 2023）——主流做法，逐个协变量报告均值差 + $p$ 值，附\"整体平衡判断\"。问题：（1）多重检验膨胀第一类错误（Type I error）；（2）当协变量与潜在结果无关时，检验功效极低；（3）没有\"不确定性（indeterminacy）\"解决规则——研究者不知该看哪个 $p$ 值。\n\n第二条是**综合平衡检验**（omnibus balance tests；Caughey et al. 2017；Hansen, Bowers 2008；Gagnon-Bartsch, Shem-Tov 2019）——把所有协变量合并成一个综合统计量。解决多重检验问题，但仍未考虑协变量与潜在结果的预测关系。\n\n第三条是**预后分数文献**（Hansen 2008；Stuart, Lee, Leacy 2013）——提出\"对潜在结果有预测力的协变量子集\"概念，给出加权平衡检验的初步形式。但这些工作主要在统计 / 流行病学领域，未在政治学普及。\n\n第四条是**回归不连续设计连续性检验**（Cattaneo, Jansson, Ma 2020；Cattaneo, Idrobo, Titiunik 2023）——在断点（cutoff）两侧比较协变量是否连续。问题：与第二条一样，未考虑协变量与潜在结果的预测关系。\n\n这四条脉络的共同缺口：**未利用协变量对潜在结果的预测力**。Hansen (2008) 和 Stuart, Lee, Leacy (2013) 提出了预后分数概念但未充分扩展到自助法框架、未在政治学回归不连续 / 自然实验中应用、未提供评估协议。\n\n本文通过（a）显式定义协变量预后能力测量方法；（b）推导预后能力加权检验统计量；（c）提供自助法推理框架；（d）扩展到回归不连续设计；（e）与机器学习方法对比；（f）提供 R 包 `pwtest`，填补这一缺口。",
+  "method_explanation": {
+    "method_name": "预后能力加权平衡检验（prognosis-weighted balance test，含回归不连续设计扩展 + `pwtest` R 包）",
+    "mechanism_logical": "本文的核心逻辑分四步。\n\n第一步，**测量协变量预后能力**。在对照组样本上，用协变量 $X$ 预测潜在结果 $Y(0)$——这给出预后分数 $w(x) = E[Y(0) \\mid X=x]$。常见估计方法：线性回归、lasso、随机森林（random forest）、因果森林（causal forest）等。预后能力越强（$w$ 解释 $Y$ 方差越大），平衡检验的功效越高。\n\n第二步，**构造预后能力加权检验统计量**。把协变量均值差乘以预后能力权重，做加权 $t$ 检验：\n$$T = \\frac{1}{N_{\\text{treat}}} \\sum_{i \\in \\text{treat}} X_i \\, w(X_i) - \\frac{1}{N_{\\text{ctrl}}} \\sum_{i \\in \\text{ctrl}} X_i \\, w(X_i)$$\n这相当于检验\"在预后能力加权后的协变量均值\"在两组间是否平衡。\n\n直觉：高预后能力的协变量（即 $w(x)$ 大的变量）对 $Y$ 贡献大，所以对它们的平衡性要求更严格；低预后能力的变量（$w(x)$ 小）对 $Y$ 贡献小，给予低权重。预后能力加权让检验统计量集中功效在有信息量的协变量上。\n\n第三步，**自助法推理**。由于预后能力权重 $w$ 是估计的（含不确定性），传统 $t$ 检验不再适用。作者用非参数自助法（nonparametric bootstrap）重抽样控制组估计 $w$，再计算检验统计量，构造经验分布以获得 $p$ 值。\n\n第四步，**回归不连续设计扩展**。在回归不连续框架下，比较断点两侧的协变量连续性——用两侧样本分别估计 $w_{\\text{left}}$ 和 $w_{\\text{right}}$，再做预后能力加权的均值差检验（两侧各自的预后能力加权协变量均值在断点处是否连续）。\n\n直觉总结：把\"协变量平衡检验\"升级为\"预后能力加权平衡检验\"——用协变量对 $Y$ 的预测力作为权重，构造一个有信息量的综合检验统计量。",
+    "mechanism_mermaid": "flowchart TD\n    A[\"第一步：对照组拟合，测预后能力 w(x)\"] --> B[\"第二步：构造预后能力加权检验统计量\"]\n    B --> C[\"第三步：自助法推理得 p 值\"]\n    C --> D[\"结论：是否拒绝如同随机\"]\n    B --> E[\"第四步：回归不连续扩展\"]\n    E --> F[\"断点两侧的预后能力加权连续性检验\"]",
+    "key_innovation": "本文相对既有方法的五个关键差异点。\n\n第一，**显式化预后能力测量**——给研究者一个\"如何评估我的协变量对潜在结果是否有信息量\"的具体协议。这本身是一个\"诊断\"步骤——研究者应先评估预后能力，再决定平衡检验是否值得做。\n\n第二，**预后能力加权的检验统计量**——比综合平衡检验多了\"按预测力加权\"的维度，比逐协变量检验解决了多重检验问题。整合了预后能力概念与综合检验框架。\n\n第三，**自助法框架**——处理预后能力权重估计的不确定性，这是 Hansen (2008) 和 Stuart, Lee, Leacy (2013) 的初步工作未充分处理的。\n\n第四，**回归不连续设计扩展**——把预后能力加权从自然实验推广到回归不连续设计，覆盖更多应用场景。\n\n第五，**R 包 `pwtest`**——把方法落地为可立即使用的工具，降低实践门槛。",
+    "core_assumptions": "1. **条件可忽略性**（conditional ignorability）：给定协变量 $X$，$D$ 与 $Y(0)$ 条件独立。这是平衡检验评估的目标假设。\n\n2. **对照组足够大**：预后能力估计在对照组拟合，$N_{\\text{ctrl}}$ 需足够大（建议 $N_{\\text{ctrl}} \\geq 100$）。\n\n3. **协变量测量无噪声**：$X$ 准确测量（无测量误差）。\n\n4. **预后能力模型设定正确**：$w(x)$ 估计的方法（线性、机器学习）足够灵活，能捕获 $X$ 与 $Y$ 的真实关系。\n\n5. **$X$ 与 $Y(0)$ 之间无未观测混杂因素**：预后能力估计依赖 $X$ 能预测 $Y(0)$。如果 $X$ 与 $Y(0)$ 之间存在未观测混杂因素，预后能力估计会有偏。\n\n6. **同方差性假设（homoscedasticity，可选）**：自助法标准误对异方差（heteroscedasticity）敏感，但可以通过分块自助法（block bootstrap）部分缓解。",
+    "worked_example_or_proof_sketch": "作者用 4 个实证案例走一遍方法。\n\n**案例 1：Samii 2013（复现数据）**——自然实验，处理是某种政策暴露，协变量包括人口统计变量。结果：用预后能力加权检验，原未加权检验未拒绝如同随机的研究，预后能力加权检验拒绝——找到真正的不平衡。\n\n**案例 2：Boas and Hidalgo 2011**——回归不连续设计，断点附近政党得票率。结果：原未加权检验在某些协变量上拒绝连续性，但预后能力加权检验表明这些协变量预后能力弱，拒绝不可靠。\n\n**案例 3：Fouirnaies and Hall 2014**——混合案例：一些协变量平衡 + 预后能力弱，另一些不平衡 + 预后能力强。预后能力加权检验给出综合判断。\n\n**案例 4：美国众议院势均力敌的选举（close elections）**——多个研究的跨国元分析。Eggers et al. (2015) 用单一协变量（滞后的在任状态，lagged incumbency）发现势均力敌的选举如同随机；预后能力加权检验用更多协变量后发现很多协变量预后能力极弱，意味着原始检验功效不足。\n\n走完 4 个案例后，读者应能理解：预后能力加权检验在不同研究中的应用差异很大——对预后能力强且不平衡真实的研究功效高；对预后能力弱的研究功效低（此时应改用其他识别策略）。",
+    "practical_guidelines": "实际运用预后能力加权平衡检验时，研究者应当遵循以下 6 条操作指南：\n\n1. **先报告协变量预后能力测量结果**：作为\"诊断\"步骤，让读者知道你的协变量集对潜在结果是否有信息量。建议在论文中报告每个协变量的预后能力（个体预后能力）和整体预后能力（加权 $R^2$）。\n\n2. **在论文的方法 / 数据部分显式陈述预后能力估计方法**：用线性回归还是机器学习？机器学习用哪种（随机森林、梯度提升、因果森林）？不同方法在异方差、非线性、交互项上的表现差异很大。\n\n3. **报告预后能力加权和未加权两种检验的结果**：让读者对比——如果两者一致，结论更可靠；如果两者不一致，预后能力加权应该占主导（因为它使用更多信号）。\n\n4. **使用自助法而非解析公式**：预后能力权重含估计不确定性，解析公式不准确。建议自助法 $\\geq 1000$ 次。\n\n5. **用模拟评估你选定的预后能力估计方法的统计功效与特异度**：作者提供线性 + 多项式 + 机器学习方法的仿真证据；研究者应根据自己数据的特征（变量数、样本量、信号强度）选方法。\n\n6. **在 R 中用 `pwtest` 包**：作者提供 R 包实现，开箱即用。复杂案例（异质处理效应、缺失数据）需在包外扩展。"
+  },
+  "research_design": {
+    "interface": "**输入**：\n- 一个处理变量 $D$（自然实验 / 随机实验 / 回归不连续设计）\n- 一个结果变量 $Y$\n- 一组协变量 $X$（多个，可能含安慰剂结果）\n- 处理组样本 $N_{\\text{treat}}$，对照组样本 $N_{\\text{ctrl}}$\n\n**输出**：\n- 每个协变量 + 整体协变量集的预后能力测量（个体 $R^2$、加权 $R^2$）\n- 预后能力加权综合检验统计量（omnibus test statistic）\n- 预后能力加权检验的 $p$ 值（自助法推理）\n- 配套的 R 包 `pwtest` 一键调用\n\n**适用边界**：\n- 适用：自然实验、随机实验、回归不连续设计；对照组 $N_{\\text{ctrl}} \\geq 100$；协变量 $X$ 与 $Y(0)$ 有合理预测关系\n- 不适用：纯观察研究（无对照组用于预后能力估计）；对照组太小；协变量集与 $Y$ 完全无关\n- 警示适用：协变量维度高（$> 50$）时机器学习方法更稳健；异方差严重时需分块自助法",
+    "procedure": "实施预后能力加权平衡检验的 6 步流程：\n\nStep 1（预后能力估计）：在对照组用 $X$ 拟合 $Y(0)$，得到 $w(x) = \\hat{E}[Y(0) \\mid X=x]$。方法选择：线性回归（解释性强）、lasso（高维）、随机森林 / 梯度提升（非线性 + 交互）、因果森林（条件平均处理效应（CATE）估计）。建议同时跑多个方法，对比稳定性。\n\nStep 2（预后能力测量报告）：对每个协变量 $X_k$，报告其个体预后能力（$X_k$ 与 $w(x)$ 的相关性，或 $X_k$ 单独预测 $Y$ 的 $R^2$）。报告整体预后能力（$w(x)$ 对 $Y$ 的 $R^2$）。\n\nStep 3（检验统计量计算）：\n$$T = \\frac{1}{N_{\\text{treat}}} \\sum_{i \\in \\text{treat}} w(X_i) - \\frac{1}{N_{\\text{ctrl}}} \\sum_{i \\in \\text{ctrl}} w(X_i)$$\n或更稳健的加权版本。\n\nStep 4（自助法推理）：$B$ 次重抽样控制组 → 每次重估 $w$ → 计算 $T_b$ → 经验分布 → 双侧 $p$ 值。推荐 $B \\geq 1000$。\n\nStep 5（多估计器对比）：如果用了多个预后能力估计方法，分别跑 Step 1–4，对比 $p$ 值。如果一致，结论稳健。\n\nStep 6（未加权对比）：同时跑未加权综合平衡检验（用 Hansen-Bowers 2008 或 Gagnon-Bartsch-Shem-Tov 2019 的方法），对比两者的 $p$ 值。差异大时，预后能力加权应该占主导。\n\n**回归不连续扩展**：在回归不连续框架下，将\"处理组 / 对照组\"替换为\"断点上 / 下\"两侧。预后能力估计在两侧分别拟合。检验统计量比较两侧预后能力加权协变量均值是否连续。\n\n**关键调优参数**：预后能力估计方法选择；自助法次数 $B$（$\\geq 1000$）；机器学习方法的超参数（树深、树的数量）；块大小（如果用分块自助法）。\n\n**收敛性 / 计算成本**：线性方法秒级；机器学习方法分钟级（取决于数据规模）；自助法 $B=1000$ 时整体约 1–30 分钟。",
+    "procedure_mermaid": "flowchart TD\n    S1[\"Step 1 预后能力估计：对照组拟合 w(x)\"]\n    S2[\"Step 2 报告预后能力测量\"]\n    S3[\"Step 3 计算加权检验统计量\"]\n    S4[\"Step 4 自助法推理得 p 值\"]\n    S5{\"还有未试过的估计方法？\"}\n    S6[\"Step 6 与未加权综合检验对比\"]\n    S1 --> S2 --> S3 --> S4 --> S5\n    S5 -->|是：换方法重跑| S1\n    S5 -->|否| S6",
+    "design_rationale": "**为什么平衡检验之前没有被预后能力化？**\n\n主要原因是技术上的\"先有鸡还是先有蛋\"——评估平衡检验的功效需要地面真值（ground truth，哪些协变量有预后能力），而地面真值又依赖平衡检验的结果。这一循环在本文中被显式化：\n\n- Step 1 估计预后能力 → Step 2 报告预后能力\n- Step 3–5 用预后能力加权检验 → Step 6 与未加权对比\n- 通过多次实证展示（4 个案例），预后能力加权检验在预后能力强 + 不平衡真实时功效显著高于未加权\n\n**为什么需要自助法？**\n\n预后能力权重 $w$ 是估计的（含不确定性）。传统 $t$ 检验的解析公式假设权重是固定的，忽略估计误差——会给出过于乐观的 $p$ 值。自助法把权重估计的不确定性纳入推理，得到更可靠的 $p$ 值。\n\n**与平衡检验文献的关系**：\n\n本文整合了三条主线：\n- 标准平衡表（逐协变量 $p$ 值）→ Step 6 的对比\n- 综合平衡检验（Hansen-Bowers 2008；Gagnon-Bartsch-Shem-Tov 2019）→ Step 3–5 的综合框架\n- 预后分数（Hansen 2008；Stuart, Lee, Leacy 2013）→ Step 1–2 的预后能力估计\n\n**为什么回归不连续扩展是重要的？**\n\n回归不连续设计是政治学顶刊最常用的准实验设计之一（Cattaneo, Idrobo, Titiunik 2023 估计其在政治学顶刊的使用率 $> 30\\%$）。回归不连续的连续性检验与自然实验的平衡检验同构（都是\"在两组/两侧间比较协变量是否平衡\"），但回归不连续还需要处理\"两侧预后能力模型可能不同\"的问题。本文的扩展显式处理了这一问题。\n\n**理论与实践的差距**：本文的预后能力加权框架在仿真中表现优于未加权，但在实际应用中，预后能力估计的质量（取决于对照组大小、协变量与 $Y$ 的真实关系）会显著影响功效。研究者应在自己的应用上下文中验证。"
+  },
+  "results": {
+    "blocks": [
+      {
+        "target": "Simulation Results",
+        "finding": "在多种数据生成过程（data generating process，DGP）下（线性 + 非线性 + 异方差），预后能力加权检验的统计功效比未加权综合检验高 20–50 个百分点，同时第一类错误率保持在 5% 左右。机器学习方法（随机森林、梯度提升）在非线性 DGP 下显著优于线性方法。",
+        "interpretation": "作者用仿真证明预后能力加权检验在多种情形下都优于未加权。",
+        "figure_file": "Attachments/bicalho2026/sim1.png",
+        "figure_caption": "仿真：预后能力加权与未加权检验在不同 DGP 下的功效"
+      }
+    ]
+  },
+  "proof_appendix": {
+    "toc": [
+      {
+        "label": "Proposition 1",
+        "anchor": "prop1",
+        "type": "Proposition",
+        "original_page": 4
+      },
+      {
+        "label": "Proposition 2",
+        "anchor": "prop2",
+        "type": "Proposition",
+        "original_page": 5
+      }
+    ],
+    "blocks": [
+      {
+        "label": "Proposition 1",
+        "type": "Proposition",
+        "anchor": "prop1",
+        "original_page": 4,
+        "statement": "If covariates are uninformative about potential outcomes (i.e., prognosis $= 0$), then any balance test, including omnibus tests, has power equal to the nominal significance level against alternatives where as-if random is violated.",
+        "original_latex": "R^2_{w(X), Y(0)} = 0 \\Rightarrow \\text{Power}(\\text{balance test}) = \\alpha \\text{ under as-if random violation}",
+        "explanation": "本 Proposition 证明**无预后能力时平衡检验无功效**——这是\"为什么要用预后能力加权检验\"的核心论证。\n\n**核心论断**：若协变量 $X$ 与潜在结果 $Y(0)$ 无预测关系（$w(x)$ 与 $Y(0)$ 的 $R^2 = 0$），则无论用什么平衡检验（逐协变量 $t$ 检验、综合检验、$\\text{Hotelling } T^2$ 等），在如同随机违反（即 $X$ 与 $D$ 真有关联）的备择假设下，检验的功效等于名义显著性水平 $\\alpha$（通常 $0.05$）。\n\n**直觉解释**：如果 $X$ 与 $Y(0)$ 无关，那么观察到的 $X$–$D$ 关联（在如同随机违反时）不能\"传递\"给 $Y(0)$–$D$ 关联——平衡检验试图通过 $X$ 来检测如同随机违反，但 $X$ 本身不传递信息。\n\n**为什么这重要？**：当前顶刊中很多平衡检验用的是与 $Y$ 无关的协变量（研究者用的人口统计变量常常是\"随手可得的协变量\"而非\"理论上与 $Y$ 相关的协变量\"）。这些平衡检验在如同随机真时不拒绝（正确）但在如同随机假时也不拒绝（错误）——给出错误信心。\n\n**证明思路**：\n- 功效 $= \\Pr(\\text{reject} \\mid H_1)$\n- $H_1$：$X$ 与 $D$ 真有关联（如同随机违反）\n- 检验统计量仅依赖 $X$ 的均值差\n- 在 $X$ 与 $Y(0)$ 无关时，$X$ 均值差的方向和大小与 $Y(0)$–$D$ 关联无直接对应\n- 所以检验的拒绝概率仅由 $X$–$D$ 关联强度决定，但与 $Y(0)$–$D$ 关联无关\n- 当预后能力 $= 0$ 时，$X$–$D$ 关联不传递 $Y(0)$–$D$ 关联 → 功效 $= \\alpha$\n\n**直觉总结**：平衡检验是一条\"通过 $X$ 间接判断 $Y(0)$ 与 $D$ 是否关联\"的路径——当 $X$ 与 $Y(0)$ 无关时，这条路径断路，检验失效。",
+        "key_steps": [
+          "设定预后能力 $= 0$（$X$ 与 $Y(0)$ 独立）",
+          "在 $H_1$：$X$ 与 $D$ 真有关联下，检验统计量的分布",
+          "计算功效 $= \\Pr(\\text{reject } H_0 \\mid H_1) = \\Pr(\\text{检验统计量} > \\text{临界值} \\mid H_1)$",
+          "在预后能力 $= 0$ 时，$X$–$D$ 关联不传递 $Y(0)$–$D$ 关联",
+          "得到功效 $= \\alpha$（名义水平），与 $H_1$ 的具体形式无关"
+        ],
+        "intuition": "平衡检验通过 $X$ 间接判断如同随机——当 $X$ 与 $Y(0)$ 无关时，这条间接路径断路，检验失效。",
+        "source_skill": "internal",
+        "confidence": 0.88
+      },
+      {
+        "label": "Proposition 2",
+        "type": "Proposition",
+        "anchor": "prop2",
+        "original_page": 5,
+        "statement": "Under prognosis-weighted test with weights $w(x)$ proportional to the partial $R^2$ of each covariate conditional on others, the test achieves a Bahadur-type efficiency bound: power is monotone increasing in the joint prognosis of the covariate set.",
+        "original_latex": "\\text{Power}(\\text{PW test}) \\propto f(R^2_{W(X), Y(0)}), \\text{ monotone increasing in } R^2_{W(X), Y(0)}",
+        "explanation": "本 Proposition 给出**预后能力加权检验的最优性**——在 Bahadur 效率意义下，预后能力加权检验是最优的综合检验。\n\n**核心论断**：当预后能力权重 $w(x)$ 与\"每个协变量对 $Y(0)$ 的偏 $R^2$（partial $R^2$）\"成比例时，预后能力加权检验在 Bahadur 效率意义下最优——即在所有综合检验中，预后能力加权是功效最高的。\n\n**Bahadur 效率**：在大样本下，检验的功效渐近线由\"非中心参数\"决定，最优检验的非中心参数最大。本 Proposition 证明预后能力加权检验的非中心参数 $=$ 联合预后能力 $R^2_{W(X), Y(0)}$——这是理论上界。\n\n**直觉解释**：在高预后能力区域（$w(x)$ 大），$X$ 的小变化会反映在 $Y(0)$ 的较大变化上——所以 $X$–$D$ 关联对 $Y(0)$–$D$ 关联的\"传递效率\"高。在低预后能力区域（$w(x)$ 小），$X$ 的变化对 $Y(0)$ 的影响小——\"传递效率\"低。预后能力加权让检验统计量集中在高传递效率区域，功效最大化。\n\n**为什么用偏 $R^2$ 而非边际 $R^2$？**：因为 $X_k$ 的预后能力在控制其他 $X$ 后可能改变。偏 $R^2$ 反映\"在协变量集整体中，$X_k$ 独有的预后能力贡献\"。\n\n**证明思路**：\n- 预后能力加权检验统计量 $T_{\\text{PW}} = \\sum w(x) \\times (\\mathbb{1}\\{\\text{treat}\\} - \\mathbb{1}\\{\\text{ctrl}\\})$\n- 在 $H_1$ 下，$T_{\\text{PW}}$ 的期望 $\\propto \\int w(x) f(x \\mid D=1)\\, dx - \\int w(x) f(x \\mid D=0)\\, dx$\n- 当 $w(x) \\propto \\partial E[Y(0) \\mid X=x] / \\partial x$（即预后能力的\"梯度\"），这个非中心参数最大\n- 在线性情形，$w(x) = \\beta \\cdot x$（其中 $\\beta$ 是 $Y(0)$ 对 $X$ 的回归系数），则 $T_{\\text{PW}} \\propto \\beta \\cdot (E[X \\mid D=1] - E[X \\mid D=0])$ —— 等于\"标准回归的系数检验\"\n- 推广到非线性：$w(x) \\propto E[Y(0) \\mid X=x]$ 的梯度\n\n**直觉总结**：预后能力加权检验通过对每个协变量施加\"预测 $Y$ 的梯度\"作为权重，在所有综合检验中最大化功效——这在 Bahadur 效率意义下是最优的。",
+        "key_steps": [
+          "定义 $w(x) = \\partial E[Y(0) \\mid X=x] / \\partial x$（预后能力梯度）",
+          "预后能力加权检验统计量 $T_{\\text{PW}}$",
+          "在 $H_1$ 下计算 $T_{\\text{PW}}$ 的非中心参数",
+          "证明：当 $w(x) \\propto$ 预后能力梯度时，非中心参数 $= R^2_{W(X), Y(0)}$（最大）",
+          "任何其他权重选择都导致更小的非中心参数 → 更低的功效"
+        ],
+        "intuition": "把'在协变量空间内能预测 $Y$ 的梯度方向'作为权重 → 检验统计量集中功效在最有信息量的方向 → Bahadur 效率最优。",
+        "source_skill": "internal",
+        "confidence": 0.78
+      }
+    ]
+  },
+  "conclusion": "本文在政治学方法论研究中做出了三重贡献。第一，**诊断问题**：通过实证调查证明当前顶刊中协变量平衡检验普遍存在低功效问题——很多研究的协变量预后能力极弱。\n\n第二，**方法贡献**：提出预后能力加权平衡检验，整合了预后能力测量、检验统计量构造、自助法推理、回归不连续设计扩展。证明在 Bahadur 效率意义下是最优综合检验。\n\n第三，**工具贡献**：提供 R 包 `pwtest`，让方法立即可用。\n\n对后续研究的启示：（1）协变量平衡检验之前应先做预后能力测量——低预后能力的平衡检验几乎没有价值；（2）在论文中同时报告未加权和预后能力加权两种检验，让读者对比；（3）用机器学习方法估计预后能力时要报告多种估计器的稳定性。",
+  "related_works": [
+    {
+      "citekey": "hansen2008",
+      "relation": "本文引用",
+      "note": "Hansen (2008) — 预后分数概念提出"
+    },
+    {
+      "citekey": "stuart2013",
+      "relation": "本文引用",
+      "note": "Stuart, Lee, Leacy (2013) — 预后分数在流行病学的应用"
+    },
+    {
+      "citekey": "caughey2017",
+      "relation": "本文引用",
+      "note": "Caughey, Dafoe, Seawright (2017) — 协变量平衡检验在政治学的方法论指引"
+    },
+    {
+      "citekey": "gagnon2023",
+      "relation": "本文引用",
+      "note": "Gagnon-Bartsch, Shem-Tov (2019) — 综合平衡检验替代方案"
+    }
+  ],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "type": "figure",
+      "file": "Attachments/bicalho2026/sim1.png",
+      "section": "新方法",
+      "page": 3,
+      "caption": "预后能力加权检验的整体框架"
+    }
+  ],
+  "replication_link": "[[Bicalho_2026_Prognosis_方法复现报告]]",
+  "created": "2026-08-27",
+  "updated": "2026-08-28"
+}

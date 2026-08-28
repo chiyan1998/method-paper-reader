@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/method-paper-reader/replication-report.schema.json",
+  "title": "MethodReplicationReport",
+  "description": "方法论论文复现报告的结构化事实源(method-paper-reader v1.0)。四块式 + 顶层 mode 字段(决策 10/11)。**诚实性铁律**:run_order.executed、output、environment、comparison 必须与磁盘证据一致;未实际执行一律 skipped/docs-only,禁止虚构输出路径、环境或对照结论;每条结果登记相关图表文件而非只报成败。",
+  "type": "object",
+  "required": [
+    "schema_version", "citekey", "title", "authors", "year", "venue",
+    "mode", "note_link", "proof_link",
+    "overview", "environment",
+    "simulation_results", "illustration_results",
+    "overall_assessment", "created", "updated"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "citekey": {
+      "type": "string",
+      "pattern": "^[a-z]+[0-9]{4}[a-z]?$"
+    },
+    "title": { "type": "string" },
+    "authors": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "year": { "type": "integer" },
+    "venue": { "type": "string" },
+    "note_link": {
+      "type": "string",
+      "description": "对应阅读笔记的 wikilink 目标,如 [[fu2026_方法论阅读笔记]]"
+    },
+    "proof_link": {
+      "type": "string",
+      "description": "指向阅读笔记证明附录的 wikilink 锚点,如 [[fu2026_方法论阅读笔记#证明附录]]"
+    },
+    "mode": {
+      "enum": ["full", "partial", "docs-only", "skip"],
+      "description": "复现模式(决策 11):full 完全可跑;partial 部分可跑(LLM API 不可用 / 巨型包 / 缺数据);docs-only 仅文档;skip 用户主动跳过"
+    },
+    "mode_rationale": {
+      "type": "string",
+      "description": "为什么选这个 mode(decision 11 评估结果摘要)"
+    },
+    "package_size_mb": {
+      "type": "number",
+      "description": "复现包大小(MB),决策 11 用于触发 warning 阈值"
+    },
+    "overview": {
+      "type": "object",
+      "description": "决策 10 块 1:复现包概览",
+      "required": ["source"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "复现包来源:用户附 / 期刊官网 / 作者主页 / openICPSR / Harvard Dataverse / OSF / GitHub / 不可得"
+        },
+        "source_url": { "type": "string" },
+        "package_root": {
+          "type": "string",
+          "description": "复现包在磁盘上的真实根目录路径(如 assets/<复现包目录>/,相对 skill 根目录;或用户指定的解压位置)。必须与 scan_replication.py 实际扫描的 root 一致,禁止虚构路径;未解压的 zip 直接写 zip 路径"
+        },
+        "scan_summary": {
+          "type": "object",
+          "description": "scan_replication.py scan 模式输出",
+          "properties": {
+            "total_files": { "type": "integer" },
+            "languages_detected": { "type": "array", "items": { "type": "string" } },
+            "has_data": { "type": "boolean" },
+            "master_candidates": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "directory_tree": {
+          "type": "string",
+          "description": "目录结构 text tree(图示化,参考 quant 同款)"
+        },
+        "data_flow_diagram": {
+          "type": "string",
+          "description": "Mermaid 数据流图(节点用文件名、边注明传递的数据集)"
+        },
+        "run_order": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["step", "script", "executed"],
+            "properties": {
+              "step": { "type": "integer" },
+              "script": { "type": "string" },
+              "produces": { "type": "string" },
+              "executed": { "type": "boolean", "description": "本次是否执行" }
+            }
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "description": "决策 10 块 2:环境与方法",
+      "required": ["os", "language", "packages"],
+      "properties": {
+        "os": { "type": "string" },
+        "language": {
+          "type": "string",
+          "enum": ["R", "Python", "Stata", "Julia", "MATLAB", "混合", "N/A"]
+        },
+        "language_version": { "type": "string" },
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "version"],
+            "properties": {
+              "name": { "type": "string" },
+              "version": { "type": "string" },
+              "required": { "type": "boolean", "description": "作者复现包是否依赖" }
+            }
+          }
+        },
+        "isolation": {
+          "type": "string",
+          "description": "使用的隔离环境(venv/conda/renv/全局)"
+        },
+        "random_seed": { "type": "string" },
+        "runtime_minutes": { "type": "number" }
+      }
+    },
+    "simulation_results": {
+      "type": "array",
+      "description": "决策 10 块 3:仿真复现结果(每条 simulation 一个对象)。**decision 11 partial mode 时全部 skipped**",
+      "items": {
+        "type": "object",
+        "required": ["target", "status"],
+        "properties": {
+          "target": { "type": "string", "description": "原文表/图编号" },
+          "status": {
+            "enum": ["success", "partial", "skipped", "failed"],
+            "description": "复现状态。skipped 用于 partial mode 跳过的部分"
+          },
+          "skip_reason": { "type": "string", "description": "skipped 时的原因" },
+          "script": { "type": "string", "description": "运行的脚本" },
+          "output": { "type": "string", "description": "输出文件路径" },
+          "comparison": {
+            "type": "object",
+            "description": "与原文对照结果",
+            "properties": {
+              "match": { "enum": ["完全一致", "近似一致", "部分一致", "不一致", "无法对照"] },
+              "diff_reason": { "type": "string" }
+            }
+          },
+          "notes": { "type": "string" },
+          "figures": {
+            "type": "array",
+            "description": "本结果条目的相关图表(二轮改进:不要只报成败,图/表文件逐张登记并简要说明)",
+            "items": {
+              "type": "object",
+              "required": ["file", "source"],
+              "properties": {
+                "file": { "type": "string", "description": "vault 相对路径,如 Attachments/fu2026/xxx.png" },
+                "caption": { "type": "string", "description": "一句话说明(含与原文的关键数字对照)" },
+                "source": {
+                  "enum": ["本次复现产出", "作者原版输出", "原文截图", "补充材料截图"],
+                  "description": "图源,必须与磁盘证据一致"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "illustration_results": {
+      "type": "array",
+      "description": "决策 10 块 4:经验例证复现(每个 illustration 一个对象)",
+      "items": {
+        "type": "object",
+        "required": ["name", "status"],
+        "properties": {
+          "name": { "type": "string", "description": "illustration 名称" },
+          "priority": {
+            "enum": ["primary", "secondary", "skipped"],
+            "description": "优先级(决策 §6.5:primary 主方法论;secondary 次要;skipped 数据不可得)"
+          },
+          "status": {
+            "enum": ["success", "partial", "skipped", "failed"]
+          },
+          "skip_reason": { "type": "string" },
+          "script": { "type": "string" },
+          "data": { "type": "string", "description": "数据文件" },
+          "output": { "type": "string" },
+          "comparison": {
+            "type": "object",
+            "properties": {
+              "match": { "enum": ["完全一致", "近似一致", "部分一致", "不一致", "无法对照"] },
+              "diff_reason": { "type": "string" }
+            }
+          },
+          "notes": { "type": "string" },
+          "figures": {
+            "type": "array",
+            "description": "本结果条目的相关图表(二轮改进:不要只报成败,图/表文件逐张登记并简要说明)",
+            "items": {
+              "type": "object",
+              "required": ["file", "source"],
+              "properties": {
+                "file": { "type": "string", "description": "vault 相对路径,如 Attachments/fu2026/xxx.png" },
+                "caption": { "type": "string", "description": "一句话说明(含与原文的关键数字对照)" },
+                "source": {
+                  "enum": ["本次复现产出", "作者原版输出", "原文截图", "补充材料截图"],
+                  "description": "图源,必须与磁盘证据一致"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "overall_assessment": {
+      "type": "object",
+      "description": "复现总体评价",
+      "required": ["summary", "verdict"],
+      "properties": {
+        "summary": { "type": "string", "description": "一段话总结复现情况" },
+        "verdict": {
+          "enum": ["全部复现成功", "主要复现成功", "部分复现成功", "未实际复现", "用户跳过"],
+          "description": "最终判定"
+        },
+        "limitations": { "type": "array", "items": { "type": "string" } },
+        "improvements_suggested": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "created": { "type": "string", "format": "date" },
+    "updated": { "type": "string", "format": "date" }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "citekey": "fu2026",
+  "title": "Heterogeneous Treatment Effects and Causal Mechanisms",
+  "title_zh": "异质处理效应与因果机制",
+  "authors": [
+    "Fu, Jiawei",
+    "Slough, Tara"
+  ],
+  "year": 2026,
+  "venue": "American Political Science Review",
+  "doi": "10.1017/S0003055426101580",
+  "url": "https://doi.org/10.1017/S0003055426101580",
+  "methods": [
+    "因果推断",
+    "因果机制分析",
+    "异质处理效应（HTE）",
+    "因果中介框架",
+    "潜在结果框架"
+  ],
+  "contribution_focus": [
+    "new_method",
+    "new_evaluation"
+  ],
+  "tags": [
+    "因果推断",
+    "处理效应异质性",
+    "机制分析",
+    "政治学方法论",
+    "潜在结果框架",
+    "中介分析"
+  ],
+  "status": "已复现",
+  "rating": 5,
+  "abstract": {
+    "zh": "信度革命（credibility revolution）推动了允许识别和估计因果效应的研究设计的广泛使用。然而，理解哪些机制产生了被测量的因果效应仍然是一个挑战。当下对机制的量化评估主要依赖基于预处理协变量（pretreatment covariates）的异质处理效应（heterogeneous treatment effects，HTE）的检测。本文构建了一个框架，用以理解在何种条件下此类 HTE 的存在能够支撑对机制激活的推断。作者首先证明，没有额外的（通常是隐式的）排他性假设（exclusion restriction），该设计无法提供机制激活的证据。进而，即便这些假设得到满足，HTE 的存在只能支持机制在样本中至少对一个单位被激活的推断；HTE 的缺失对机制激活通常不具信息量。基于这些发现，作者为 HTE 的解读与研究设计提供了新的指导。",
+    "en": "The credibility revolution advances the use of research designs that permit the identification and estimation of causal effects. However, understanding which mechanisms produce measured causal effects remains a challenge. The dominant current approach to the quantitative evaluation of mechanisms relies on the detection of heterogeneous treatment effects (HTEs) with respect to pretreatment covariates. This article develops a framework to understand when the existence of such HTEs can support inferences about the activation of a mechanism. We show first that this design cannot provide evidence of mechanism activation without additional, generally implicit, exclusion assumptions. Further, even when these assumptions are satisfied, the presence of HTEs supports the inference that the mechanism is active but the absence of HTEs is generally uninformative about mechanism activation. We provide novel guidance for interpretation and research design in light of these findings."
+  },
+  "keywords": [
+    {
+      "zh": "异质处理效应",
+      "en": "heterogeneous treatment effects"
+    },
+    {
+      "zh": "因果机制",
+      "en": "causal mechanisms"
+    },
+    {
+      "zh": "机制检测",
+      "en": "mechanism detection"
+    },
+    {
+      "zh": "排他性假设",
+      "en": "exclusion restriction"
+    },
+    {
+      "zh": "条件平均处理效应",
+      "en": "conditional average treatment effects"
+    }
+  ],
+  "field": "政治学方法论研究中因果机制评估的新方法论框架，属于信度革命之后经验模型的理论含义（theoretical implications of empirical models，TIEM）文献谱系。",
+  "motivation": "信度革命之后，政治学实证研究普遍采用实验、准实验与工具变量等设计来识别平均处理效应。然而，越来越多的研究者不再满足于\"处理是否有效\"，而是要回答\"为什么有效\"——即因果机制问题。在当下实践中，量化机制评估的主流做法是先选择一个预处理协变量 $X$（例如选民对政府的初始信任程度、议员的党派归属），然后观察处理效应是否随 $X$ 变化——若发生变化，便将该异质性归因于某个特定机制。Fu 和 Slough 在 2021 年三大顶刊（AJPS、APSR、JoP）共 134 篇报告 HTE 的量化研究中发现：约 95% 的 HTE 报告被作者解读为机制证据。这种\"检测到 HTE = 机制存在\"的隐式推理虽然普遍，但缺乏理论基础。\n\n这一现状带来一个根本疑问：在何种条件下，HTE 的存在或缺失能够支撑对机制激活的合法推断？作者通过调查发现，使用 HTE 评估机制的做法\"往往具有误导性\"——许多研究者并未意识到，他们依赖了一个**隐式的排他性假设**，即\"该协变量只能调节目标机制的效果，不能调节其他机制的效果\"。一旦该假设不成立，检测到的 HTE 可能源于其他机制、协变量与未观测混杂因素的相关、甚至结果测量方式的非线性变换——而非目标机制的激活。\n\n因此，本文的核心动机是**为一种被广泛使用但理论根基薄弱的实证做法建立严格的形式化基础**，明确指出该做法的合法条件、错误解读的风险，并提供改进的研究设计与分析指南。",
+  "research_question": "在政治学的因果机制评估实践中，HTE 的存在或缺失在什么条件下能够提供关于机制激活的合法证据？研究者应如何在研究设计阶段与分析阶段避免对 HTE 的过度解读？",
+  "literature_review": "与因果机制评估相关的文献大致沿三条脉络展开。第一条是**因果中介框架**（causal mediation framework；Imai, Keele, Tingley 2010；Pearl 2001），提出以\"中介变量\"分解总效应为直接效应与间接效应，引入序贯可忽略性（sequential ignorability）假设识别中介效应。该脉络的局限是序贯可忽略性在观察研究中常不可信，且通常需要测量中介变量。\n\n第二条是**以 HTE 作为机制证据**（HTEs as evidence of mechanisms）的实证实践脉络，自 Hainmueller, Mummolo, Xu (2018) 等代表作品以来，在政治学顶刊中迅速扩张。Blackwell, Ma, Opacic (2024) 进一步表明 HTE 已成为政治学顶刊作者分析因果机制的最普遍方式。然而这条脉络缺乏对\"HTE 与机制激活之间对应关系\"的形式化论证。\n\n第三条是**经验模型的理论含义**（TIEM）文献（Abramson, Koçak, Magazinnik 2022；Slough 2023；Ashworth, Berry, Bueno de Mesquita 2021），将经验模型与其所蕴含的理论假设建立显式连接。本文直接继承这条脉络，但专注于\"机制激活\"这一尚未被充分形式化的环节。\n\n这三条脉络共同存在两个缺口。其一，HTE 与机制激活之间的逻辑链未被显式拆解，导致绝大多数政治学顶刊文章在解读 HTE 时依赖一个**隐式排他性假设**——即协变量 $X$ 只能调节目标机制对结果的效果，不能调节其他机制——而该假设通常既未被陈述也未被验证。其二，HTE 的**缺失**对机制激活意味着什么，缺乏理论回答——主流做法是将\"HTE 缺失\"读为\"机制不活跃\"，但作者证明这种解读一般不成立。\n\n本文通过扩展 Imai, Keele, Tingley 的因果中介框架，引入机制检测变量（mechanism detector variable，MDV）概念，并明确刻画排他性假设的成立条件，填补上述两个缺口。",
+  "method_explanation": {
+    "method_name": "HTE 机制检验（HTE-as-mechanism-test）框架——基于机制检测变量（MDV）的形式化",
+    "mechanism_logical": "本文的核心逻辑是：在因果中介框架下，处理 $Z$ 通过若干潜在机制 $M_i$ 影响结果 $Y$，每个机制 $M_i$ 的激活程度或对 $Y$ 的效应大小可能受预处理协变量 $X_k$ 调节。如果某个 $X_k$ 是某个特定机制的 MDV——即它能预测该机制的激活强度或其对 $Y$ 的效应——那么在排他性假设成立的条件下，条件平均处理效应（conditional average treatment effect，CATE）随 $X_k$ 变化的 HTE 便是该机制在样本中至少对一个单位被激活的证据。但反之，HTE 的缺失通常**不**意味着机制不活跃，因为 HTE 缺失可能是机制对所有单位产生同质效应（仍活跃）、理论设定不当或机制未被纳入模型所致。",
+    "key_innovation": "本文相对既有方法的两个关键差异点：\n\n第一，**显式化\"排他性假设\"**——指出 HTE 解读依赖 $X_k$ 只能调节目标机制、不能调节其他机制这一隐式条件，将其与中介分析中的序贯可忽略性假设明确比较（两者既不更强也不更弱，但通常被研究者忽视）。\n\n第二，**对称化的结论结构**——HTE 的存在与 HTE 的缺失具有不对称的认识论意义：存在可证明机制激活（至少对一个单位），缺失则不具信息量。这一结论矫正了顶刊中\"未检测到 HTE = 机制不活跃\"的常见误读。",
+    "core_assumptions": "1. **机制可分解性**：处理对结果的总效应可分解为多个机制的效应之和，即满足可加可分性（additive separability）。\n\n2. **排他性假设**：对于用作机制证据的协变量 $X_k$，它对目标机制的激活强度或目标机制对 $Y$ 的效应具有调节作用，但对所有其他机制的激活强度或对 $Y$ 的效应无调节作用。\n\n3. **结果测量的可加性**：机制对结果的影响应在原始测量尺度上可加，**不应在分箱、对数、缩尾（winsorize）等非线性变换后的尺度上比较**——这一约束源于可加可分性假设。\n\n4. **条件可忽略性**（conditional ignorability）：给定协变量集合 $X$，处理 $Z$ 与潜在结果条件独立。这是潜在结果框架（potential outcomes framework）的标准假设。",
+    "worked_example_or_proof_sketch": "作者用腐败信息披露（corruption revelation）与投票的理论模型作为最小工作例子。\n\n设定：处理 $c_i \\in \\{0,1\\}$ 表示选民是否收到腐败信息；机制是选民的腐败厌恶 $\\lambda_i \\in (0,1)$；党派认同 $a_i \\in \\{-1, 0, 1\\}$；选票 $y_i^2(c) = \\mathbb{1}\\{-\\lambda_i c_i + a_i + \\varepsilon_i \\geq 0\\}$，效用 $y_i^1(c) = -\\lambda_i c_i + a_i + \\varepsilon_i$。\n\n走一遍：\n- **Remark 1（对 $y^1$，效用）**：CATE 随 $\\lambda$ 变化（CATE 在高 $\\lambda$ 单位更大），但不随 $a$ 变化（排他性假设自动满足——因为 $y^1$ 中 $\\lambda c$ 与 $a$ 可加分离）。研究者若检测到 $\\lambda$ 维度 HTE → 正确推断机制是腐败厌恶；若检测到 $a$ 维度 HTE → 推断机制错误（Remark 1c）。\n- **Remark 2（对 $y^2$，投票）**：现在 CATE 随 $\\lambda$ 和 $a$ 都变化，但只有 $\\lambda$ 是真实机制。$a$ 维度的 HTE 是测量伪影——$y^2$ 是 $y^1$ 的二值化（$y^1 > 0$ 时取 1），导致可加可分性在 $y^2$ 尺度上被破坏。研究者可能将 $a$ 维度 HTE 误读为\"党派选民对腐败信息不敏感 / 党派修正 / 动机性推理（motivated reasoning）\"。\n\n这一例子走完一遍展示了三件事：HTE 解读依赖排他性假设；HTE 缺失不证明机制不活跃；结果测量方式（连续与二值之别）会引入伪 HTE。\n\n附录 A3.3 进一步用蒙特卡洛（Monte Carlo）模拟证明：在 100/500/1000 样本量下，当选民基础支持率高或低时，研究者**更可能**在 $a$ 维度而非 $\\lambda$ 维度检测到 HTE——即统计功效本身无法帮研究者区分\"信息性 HTE\"与\"非信息性 HTE\"。这是该框架最有实践冲击力的发现之一。",
+    "practical_guidelines": "实际运用 HTE 评估机制时，研究者应当遵循以下 6 条操作指南：\n\n1. **明确陈述排他性假设**：在文中显式写出\"协变量 $X_k$ 调节机制 $M_j$ 的效果，但**不**调节其他机制 $M_{\\neq j}$ 的效果\"，并提供理论或实证支持。如果该假设不成立，则后续 HTE 解读无效。\n\n2. **优先在原始尺度而非变换尺度上比较 CATE**：避免在分箱、对数、缩尾等非线性变换后的尺度上比较条件处理效应。这些变换会破坏机制效应的可加可分性，产生伪 HTE。\n\n3. **HTE 缺失不构成机制不活跃的证据**：如果某 $X_k$ 维度未检测到 HTE，可能的原因是（a）机制对所有单位产生同质效应（仍活跃）；（b）理论设定有错（机制不是 $X_k$ 调节的对象）；（c）机制确实不活跃。研究者不能仅凭 HTE 缺失就声称机制被\"排除\"。\n\n4. **CATE 估计必须使用现代 HTE 估计器**：线性交互项在主效应高维或异质性非线性时会严重偏倚（McClelland, Judd 1993；Fink, McConnell, Vollmer 2014）。建议使用因果森林（causal forest）、双重机器学习（double machine learning，DML）、causal BART 等现代估计器，且应在多个估计器间报告结果稳定性。\n\n5. **在使用 HTE 机制检验前先做功效分析（power analysis）**：政治学顶刊中 HTE 检测的统计功效（statistical power）通常不足（特别是在 HTE 真实但小的情况下）。研究者应先评估\"在合理效应量下，本研究的 HTE 检测功效是多少\"，避免基于低功效研究得出\"无 HTE = 机制不活跃\"的错误结论。\n\n6. **优先测量中介变量**：如果条件允许，直接测量中介变量是评估机制激活的更可靠路径（Imai et al. 2011）。HTE 是次优选择——它的优势是不需要测量中介，但代价是依赖更强的排他性假设。"
+  },
+  "research_design": {
+    "interface": "**输入**：\n- 一个处理变量 $Z$（实验/准实验中可随机化，观察研究中需条件可忽略性）\n- 一个结果变量 $Y$（连续或离散均可，但建议连续以避免测量伪影；若是离散/分箱需额外谨慎）\n- 一个或多个预处理协变量 $X$（候选 MDV，必须在处理前测量）\n- 一个或多个理论上的候选机制 $M$（**不必实际测量**——这是 HTE 法的核心优势）\n\n**输出**：\n- 对每个候选 $X_k$ 与机制 $M_j$ 配对，给出（a）HTE 存在性检测（b）排他性假设的可信度评估（c）在排他性假设成立条件下，机制 $M_j$ 是否至少对一个单位被激活的判断\n- 当结果变量 $Y$ 是连续变量时，HTE 解读相对直接；$Y$ 是二值变量时，警告测量伪影（Remark 2）。\n\n**适用边界**：\n- 适用：实验或准实验研究；处理与潜在结果条件独立；$X$ 是真正的预处理协变量；研究者能用理论支撑排他性假设\n- 不适用：观察研究中无法保证条件可忽略性的情形；$X$ 可能是后处理变量（post-treatment variable）的情形；研究者无法为任一协变量提供排他性假设的理论支撑\n- 警示适用：$Y$ 是离散/分箱/对数变换的变量——需额外做敏感性分析",
+    "procedure": "实施 HTE 机制检验评估的 6 步流程：\n\nStep 1（理论准备）：列出本文理论上关心的候选机制 $M_1, \\dots, M_K$。对每个 $M_j$，列出理论上预期调节 $M_j$ 的协变量 $X_j$（MDV 候选）。这一步完全依赖理论，不依赖数据。\n\nStep 2（数据准备）：确认所有 $X_j$ 都是真正的预处理协变量（不能受 $Z$ 影响）。如果 $X_j$ 可能是后处理变量，则该协变量**不能**用作 MDV。\n\nStep 3（基准估计）：估计平均处理效应（ATE）作为基准。检查 ATE 估计的精度与显著性。\n\nStep 4（HTE 估计）：对每个候选 $X_j$，用现代 HTE 估计器估计 $\\mathrm{CATE}(X_j)$ 的函数 $f_j(X_j) = E[Y(1) - Y(0) \\mid X_j]$。建议同时跑多个估计器（线性交互、因果森林、DML）并报告结果稳定性。**估计 $f_j$ 后，统计检验 $f_j$ 是否随 $X_j$ 变化**——这就是 HTE 检测。\n\nStep 5（排他性假设检验）：对每个 $X_j$ 与机制 $M_j$ 配对，**单独论证**为什么 $X_j$ 只调节 $M_j$、不能调节其他机制。这是 HTE 解读的合法性基础。常见论证方式：（a）引用理论文献；（b）用辅助数据（auxiliary data）验证 $X_j$ 与其他机制候选的独立性；（c）做安慰剂检验（placebo test）。\n\nStep 6（机制激活推断）：在排他性假设成立的条件下，HTE 存在 → 推断 $M_j$ 在样本中至少对一个单位被激活；HTE 不存在 → 不做机制激活推断（仅记录'本研究未发现 $M_j$ 的 HTE 证据'）。**不允许**将 HTE 缺失读为 $M_j$ 不活跃。\n\n**关键调优参数**：HTE 估计器的选择（因果森林的 `min.node.size`、DML 的交叉拟合折数）；显著性水平（建议 $0.05$，但应报告 $0.01$ 和 $0.10$ 的结果以展示稳健性）；多重比较校正（多个 $X_j$ 检验时建议 Bonferroni 或错误发现率（false discovery rate，FDR）校正）。\n\n**收敛性 / 计算成本**：因果森林计算成本较高（$n$ 较大时分钟到小时级）；DML 计算较快但需要交叉拟合；线性交互几乎无成本但功效低。",
+    "procedure_mermaid": "flowchart TD\n    S1[\"Step 1 理论准备：列候选机制与 MDV 候选\"]\n    S2[\"Step 2 数据准备：确认协变量均为预处理\"]\n    S3[\"Step 3 基准估计：估计 ATE\"]\n    S4[\"Step 4 HTE 估计：估计并检验 CATE\"]\n    S5[\"Step 5 排他性假设检验：逐对单独论证\"]\n    S6{\"检测到 HTE？\"}\n    S7[\"推断：机制至少对一个单位被激活\"]\n    S8[\"不做机制激活推断，仅记录无证据\"]\n    S1 --> S2 --> S3 --> S4 --> S5 --> S6\n    S6 -->|是| S7\n    S6 -->|否| S8",
+    "design_rationale": "**为什么 HTE 法在政治学中流行？**\n\n政治学顶刊中的因果机制研究常常无法直接测量中介变量（Imai et al. 2011 强调的中介测量困难），于是研究者退而求其次：他们不直接测量 $M$，而是寻找一个理论上能预测 $M$ 激活的预处理协变量 $X$，期待通过 HTE 来推断 $M$。这一设计的核心优势是**绕开中介测量**——中介在社会科学研究中常因测量成本、伦理、隐私等无法获取。\n\n**HTE 法的设计权衡（trade-off）**：\n\n| 维度 | 直接测量 $M$ | HTE 法 |\n|---|---|---|\n| 测量成本 | 高（需测 $M$） | 低（只需测 $X$） |\n| 假设强度 | 弱（序贯可忽略性） | 强（排他性假设） |\n| 解读清晰度 | 高（CATE 分解明确） | 低（依赖隐式假设） |\n| 适用场景 | $M$ 可测 | $M$ 难测但 $X$ 存在 |\n\n**作者的关键设计选择**：选择**扩展中介框架**而非**重新发明轮子**——通过引入 MDV 概念与显式排他性假设，保留了 Imai, Keele, Tingley (2010) 框架的理论深度，同时为政治学顶刊中实际使用的 HTE 法提供形式化基础。\n\n**与 Blackwell, Ma, Opacic (2024) 的关系**：Blackwell 等人论证了\"使用对中间结果（intermediate outcomes）的处理效应来识别因果机制\"依赖强假设。本文与该文献互补——本文聚焦 HTE 法（不测量中介），Blackwell 等人聚焦直接测量法（测量中介）。两篇文献共同推动\"机制识别\"成为方法论讨论的核心议题。\n\n**理论与实践的差距**：本文的形式化框架与 95% 政治学顶刊的实践之间存在巨大差距——绝大多数文章使用 HTE 时并未显式陈述排他性假设。本文的\"实际运用指南要点\"正是为缩小这一差距而写。"
+  },
+  "results": {
+    "blocks": [
+      {
+        "target": "Table 1",
+        "finding": "对 2021 年 AJPS、APSR、JoP 三大顶刊的 305 篇文章（含 235 篇量化研究）进行分类，发现：134 篇（约 56%）报告了 HTE；其中 95% 的文章将 HTE 解读为机制证据；这些文章中 59% 在摘要中明确提及机制结论。",
+        "interpretation": "作者用这组数据论证 HTE 机制检验在政治学顶刊中的普及性，量化了'这种做法的范围'，从而说明形式化框架的必要性。",
+        "figure_file": "Attachments/fu2026/table1.png",
+        "figure_caption": "Table 1。HTE 在三大政治学顶刊 2021 年文章中的使用情况分类"
+      }
+    ]
+  },
+  "proof_appendix": {
+    "toc": [
+      {
+        "label": "Remark 1",
+        "anchor": "remark1",
+        "type": "Remark",
+        "original_page": 4
+      },
+      {
+        "label": "Remark 2",
+        "anchor": "remark2",
+        "type": "Remark",
+        "original_page": 4
+      },
+      {
+        "label": "Proposition 1",
+        "anchor": "prop1",
+        "type": "Proposition",
+        "original_page": 7
+      }
+    ],
+    "blocks": [
+      {
+        "label": "Remark 1",
+        "type": "Remark",
+        "anchor": "remark1",
+        "original_page": 4,
+        "statement": "For the outcome measuring voter preferences, $y^1$: (a) Given $\\lambda > \\lambda' \\in \\Lambda$, $|\\mathrm{CATE}(y^1, X_1 = \\lambda)| > |\\mathrm{CATE}(y^1, X_1 = \\lambda')|$. (b) Given $a \\neq a' \\in A$, $\\mathrm{CATE}(y^1, X_2 = a) - \\mathrm{CATE}(y^1, X_2 = a') = 0$. (c) If for some $x \\neq x'$, $\\mathrm{CATE}(y^1, X_k = x) - \\mathrm{CATE}(y^1, X_k = x') \\neq 0$, then $X_k = X_1 = \\Lambda$.",
+        "original_latex": "\\mathrm{CATE}(y^j, X_k=x) = E[y^j(c=1) - y^j(c=0) \\mid X_k=x]",
+        "explanation": "本 Remark 刻画**连续型结果变量** $y^1$（选民对在职者的效用评估）下，HTE 应该如何反映机制 $\\lambda$。\n\n**(a) 真实机制维度的 HTE**：在 $\\lambda$（腐败厌恶）维度上，CATE 随 $\\lambda$ 单调变化。直觉是：高 $\\lambda$ 选民对腐败信息的反应更敏感——他们收到信息后对在职者的评价下降更多。\n\n**(b) 非机制维度的 HTE 缺失**：在 $a$（党派认同）维度上，CATE 恒等不变，因为 $y^1$ 中 $\\lambda c$（机制效应）与 $a$（党派固定效应）是**可加可分**的——两者互不影响 CATE 的大小。这正是 HTE 法依赖的排他性假设的具体表现：$a$ 不调节 $\\lambda$ 机制的效果。\n\n**(c) 唯一性**：如果研究者检测到任何维度的 HTE，那一定是 $\\lambda$ 维度的——因为只有 $\\lambda$ 真实影响结果。这一结论为 HTE 反推机制提供了形式化合法性。\n\n**直觉总结**：在连续 $y^1$ 尺度上，HTE 维度与机制维度的对应关系是**一一对应**的——排他性假设的成立让 HTE 直接成为机制的\"指纹\"。这是 HTE 机制检验在最理想情形下能给出的最强结论。",
+        "key_steps": [
+          "写出 $y^1$ 的解析形式：$y^1(c) = -\\lambda c + a + \\varepsilon$",
+          "计算 $\\mathrm{CATE}(y^1, X_1 = \\lambda)$：$= E[-\\lambda + 0 + \\varepsilon - (0 + a + \\varepsilon)] = -\\lambda$（对 $\\lambda$ 维度的条件化）",
+          "对 $a$ 维度的 CATE 求差：$E[-\\lambda c + a + \\varepsilon \\mid a] - E[-\\lambda c + a + \\varepsilon \\mid a'] = a - a'$（$c$ 已被边缘化）",
+          "结论：$\\lambda$ 维度有 HTE（系数 $-1$），$a$ 维度 HTE $= 0$"
+        ],
+        "intuition": "在连续结果上，机制（$\\lambda c$）与协变量（$a$）的影响是可加可分的——这意味着研究者可以通过\"观察哪个维度出现 HTE\"来直接锁定机制身份。",
+        "source_skill": "internal",
+        "confidence": 0.92
+      },
+      {
+        "label": "Remark 2",
+        "type": "Remark",
+        "anchor": "remark2",
+        "original_page": 4,
+        "statement": "For the outcome measuring voter choice $y^2$: (a) For $\\lambda > \\lambda' \\in \\Lambda$, $|\\mathrm{CATE}(y^2, X_1 = \\lambda)| > |\\mathrm{CATE}(y^2, X_1 = \\lambda')|$. (b) $|\\mathrm{CATE}(y^2, X_2 = -1)| < |\\mathrm{CATE}(y^2, X_2 = 1)| < |\\mathrm{CATE}(y^2, X_2 = 0)|$. (c) If $\\mathrm{CATE}(y^2, X_k = x) - \\mathrm{CATE}(y^2, X_k = x') \\neq 0$, then $X_k = X_1 = \\Lambda$ or $X_k = X_2 = A$.",
+        "original_latex": "y^2(c) = \\mathbb{1}\\{-\\lambda c + a + \\epsilon \\geq 0\\}",
+        "explanation": "本 Remark 刻画**二值型结果变量** $y^2$（选民是否投票给在职者）下，HTE 解读的复杂性。\n\n**(a) 真实机制维度的 HTE 仍然存在**：在 $\\lambda$ 维度上，CATE 仍随 $\\lambda$ 单调变化（与 Remark 1 一致）。\n\n**(b) 新增的伪 HTE**：在 $a$ 维度上，CATE 出现非零差异！具体来说，中间派（$a=0$）的 CATE 最大，强党派选民（$a=\\pm 1$）的 CATE 较小。这是为什么？因为 $y^2$ 是 $y^1$ 的二值化（$y^1 > 0$ 时取 1）——\n- 强党派选民：无论是否收到腐败信息，原本就极可能 / 极不可能投票给在职者（$y^1$ 已经远离 0 边界）——所以处理效应\"撞到天花板/地板\"，效应幅度小；\n- 中间派：原本 $y^1$ 接近 0——处理效应的微小变动都可能让他们跨越投票阈值，所以效应幅度大。\n\n这是**测量伪影**——$y^2$ 尺度上 $a$ 维度的 HTE 完全是二值化造成，**不是**真正的机制效应。\n\n**(c) 解读不可逆**：HTE 维度**不再**与机制维度一一对应。研究者在 $a$ 维度检测到 HTE 时，**无法**判断是（i）真实机制涉及党派修正 / 动机性推理（这在模型外），还是（ii）二值化伪影。\n\n**直觉总结**：当结果变量经过非线性变换（这里是分箱化），HTE 的解读会发生质变——研究者可能将测量伪影误读为机制证据。这说明**结果测量方式本身就是机制识别的一部分**，研究者必须谨慎选择结果尺度。",
+        "key_steps": [
+          "写出 $y^2$ 的形式：$y^2(c) = \\mathbb{1}\\{y^1(c) \\geq 0\\}$",
+          "计算 $\\Pr(y^2 = 1 \\mid a, \\lambda, c = 1) = \\Phi(\\lambda + a)$（$\\Phi$ 为标准正态分布函数）",
+          "计算 $\\mathrm{CATE}(y^2, X_2 = a) = \\Phi(\\lambda + a) - \\Phi(a)$",
+          "对 $a = 0, 1, -1$ 分别代入，发现 CATE 在 $a = 0$ 时最大、在 $a = \\pm 1$ 时较小"
+        ],
+        "intuition": "二值化让 $y^1$ 接近 0 的样本（中间派）对处理最敏感——CATE 看似与 $a$ 相关，实则是测量伪影。",
+        "source_skill": "internal",
+        "confidence": 0.88
+      },
+      {
+        "label": "Proposition 1",
+        "anchor": "prop1",
+        "type": "Proposition",
+        "original_page": 7,
+        "statement": "Assumptions 1 and 2 are sufficient and generically necessary for $\\mathrm{CATE}_Y(X_k = x) - \\mathrm{CATE}_Y(X_k = x') = \\mathrm{AIE}^Y_1(z, z'; X_k = x) - \\mathrm{AIE}^Y_1(z, z'; X_k = x')$, for all $x, x' \\in \\mathcal{X}_k$.",
+        "original_latex": "\\mathrm{CATE}_Y(X_k = x) - \\mathrm{CATE}_Y(X_k = x') = \\mathrm{AIE}^Y_1(z, z'; X_k = x) - \\mathrm{AIE}^Y_1(z, z'; X_k = x'), \\quad \\forall\\, x, x' \\in \\mathcal{X}_k",
+        "explanation": "本 Proposition 给出**把 HTE 归因到特定机制**的识别条件——全文论证的支点。\n\n**核心论断**：在两条排他性假设（原文 Assumption 1「Exclusion I」与 Assumption 2「Exclusion II」）之下，调节变量 $X_k$ 两个取值水平上的 CATE 之差，恰好等于机制 1 的平均间接效应（average indirect effect，AIE；条件化于 $X_k$ 取值）之差；而且这两个假设是**充分且泛型必要**（generically necessary）的。\n\n**为什么需要这一步**：等式 12 把 CATE 之差分解为三部分——平均直接效应（average direct effect，ADE）之差、机制 1 的 $\\mathrm{AIE}_1$ 之差、机制 2 的 $\\mathrm{AIE}_2$ 之差（均在 $X_k$ 取值条件下）。观察到 HTE 时，我们无法自动把它归因于机制 1：它可能完全来自直接效应，也可能来自另一个机制。要锁定机制 1，必须逐一排除其他来源。\n\n**两个假设在做什么**：\n- Assumption 1 规定 $X_k$ 不调节直接效应 → 分解式中的 ADE 之差项归零；\n- Assumption 2 规定 $X_k$ 不调节机制 2 的间接效应 → $\\mathrm{AIE}_2$ 之差项归零；\n- 剩下唯一的项就是 $\\mathrm{AIE}_1$ 之差——充分性得证。\n\n**「泛型必要」是什么意思**：如果假设不成立，ADE 之差与 $\\mathrm{AIE}_2$ 之差可能恰好相互抵消，伪装出同一等式。但这种刀刃式（knife-edge）抵消在泛型参数值下概率为零——所以除了一组零测度的巧合情形，两个假设也是必要的。\n\n**直觉总结**：HTE 是一笔混着多种来源的「总账」。两条排他性假设把其他来源逐一划掉，剩下的差异才是机制 1 的指纹。由此得到一个可直接检验的判据：AIE 之差非零 $\\Rightarrow$ 至少存在一个单位，其机制 1 被处理激活。\n\n**局限**：这一结果只识别 AIE 之差，不识别 AIE 本身（后者才是标准中介分析的目标）。若 $X_k$ 同时调节多个机制，或各机制的间接效应不再可加分离（如 $M_1$ 与 $M_2$ 对 $Y$ 存在交互），假设即被违反。",
+        "key_steps": [
+          "从等式 12 出发：CATE 之差可分解为 ADE 之差、$\\mathrm{AIE}_1$ 之差与 $\\mathrm{AIE}_2$ 之差三部分",
+          "用 Assumption 1（Exclusion I）消去 ADE 之差项",
+          "用 Assumption 2（Exclusion II）消去机制 2 的 $\\mathrm{AIE}_2$ 之差项",
+          "充分性：剩余项即 $\\mathrm{AIE}_1$ 之差，等式成立",
+          "泛型必要性：若假设不成立，ADE 与 $\\mathrm{AIE}_2$ 之差可能刀刃式抵消；泛型参数下该巧合概率为零"
+        ],
+        "intuition": "HTE 是混着多种来源的「总账」，排他性假设逐一划掉其他来源，剩下的差异才是机制 1 被激活的指纹。",
+        "source_skill": "internal",
+        "confidence": 0.85
+      }
+    ]
+  },
+  "conclusion": "本文在因果机制评估的方法论实践中做出了三重贡献。第一，**理论贡献**：扩展了中介分析框架，引入了机制检测变量（MDV）概念，并显式刻画了 HTE 解读依赖的排他性假设。这为政治学顶刊中流行的 HTE 机制检验做法提供了第一个严格的形式化基础。\n\n第二，**诊断贡献**：揭示了 HTE 解读的两个常见误读——'HTE 存在 = 机制活跃' 在排他性假设下成立但该假设通常未被陈述；'HTE 缺失 = 机制不活跃' 一般不成立。研究者应避免仅凭 HTE 缺失排除机制。\n\n第三，**实践贡献**：通过 4 个腐败信息披露实证研究的回溯分析（Anduiza et al. 2013; Arias et al. 2019; de Figueiredo et al. 2023; Eggers 2014），作者展示了 HTE 机制检验在真实政治学研究中的局限——大多数研究并未显式陈述排他性假设，也未讨论结果测量方式（二值与连续之别）的影响。\n\n对后续研究的启示：（1）HTE 检测机制的做法应**前置**排他性假设的论证，而非将其作为隐式前提；（2）研究者应优先在连续结果尺度上比较 CATE，避免分箱 / 对数 / 缩尾后的尺度；（3）在 HTE 缺失时，不应过度解读为机制不活跃——应报告功效分析并讨论其他可能解释。\n\n局限性：本文聚焦 HTE 机制检验这一具体设计，**不**评估其他机制识别路径（如中介分析、机制实验、案例研究证据）的相对优劣。研究者应根据研究问题与数据可得性选择合适的方法，而非默认 HTE 法。",
+  "related_works": [
+    {
+      "citekey": "imai2010",
+      "relation": "本文引用",
+      "note": "Imai, Keele, Tingley (2010) — 因果中介分析框架，本文在此基础上扩展"
+    },
+    {
+      "citekey": "blackwell2024",
+      "relation": "同议题",
+      "note": "Blackwell, Ma, Opacic (2024) — 论证对中间结果的处理效应同样依赖强假设，与本文互补"
+    },
+    {
+      "citekey": "slough2023",
+      "relation": "同议题",
+      "note": "Slough (2023) — TIEM 文献代表，关注实证模型的理论含义"
+    },
+    {
+      "citekey": "hainmueller2018",
+      "relation": "本文引用",
+      "note": "Hainmueller, Mummolo, Xu (2018) — 政治学中 HTE 机制检验实践的代表性方法论文章"
+    },
+    {
+      "citekey": "abramson2022",
+      "relation": "本文引用",
+      "note": "Abramson, Koçak, Magazinnik (2022) — TIEM 文献代表"
+    }
+  ],
+  "figures": [
+    {
+      "label": "Table 1",
+      "type": "table",
+      "file": "Attachments/fu2026/table1.png",
+      "section": "新方法",
+      "page": 2,
+      "caption": "三大政治学顶刊 2021 年文章中 HTE 使用情况分类",
+      "note": "这是文章 HTE 普及性论证的核心数据表"
+    }
+  ],
+  "replication_link": "[[Fu_2026_Heterogeneous_方法复现报告]]",
+  "created": "2026-08-27",
+  "updated": "2026-08-28"
+}

@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "citekey": "hazlett2026",
+  "title": "Post-Treatment Problems: What Can We Say about the Effect of a Treatment among Sub-Groups Who (Would) Respond in Some Way?",
+  "authors": [
+    "Hazlett, Chad",
+    "McMurry, Nina",
+    "Shinkre, Tanvi"
+  ],
+  "year": 2026,
+  "venue": "Political Analysis",
+  "note_link": "Hazlett_2026_Post-Treatment_方法论阅读笔记",
+  "proof_link": "Hazlett_2026_Post-Treatment_方法论阅读笔记#证明附录",
+  "mode": "docs-only",
+  "mode_rationale": "复现包代码与数据俱在（24 个实际文件 + Code Ocean Docker 胶囊），但**本次会话未执行任何脚本**：作者环境是 Code Ocean Docker（REPRODUCING.md 要求 docker build + docker run --platform linux/amd64），本机为 macOS arm64，构建成本高；本轮改进把实跑额度集中在 fu2026 / benoit2025 两个纯 R 小包上。按诚实性铁律，未执行即不得标 success——mode 由上一版的 full 降级为 docs-only，3 个 illustration 全部 skipped，图表以原文截图兜底供读者参照。",
+  "package_size_mb": 50,
+  "overview": {
+    "source": "用户附",
+    "source_url": "https://doi.org/10.1017/pan.2026.10047 (replication archive)",
+    "package_root": "assets/Hazlett-Post-treatment problems",
+    "scan_summary": {
+      "total_files": 24,
+      "languages_detected": [
+        "R"
+      ],
+      "has_data": true,
+      "master_candidates": [
+        "code/run.R",
+        "code/application-1.R",
+        "code/application-2.R"
+      ],
+      "note": "find 实数 25 条含 .DS_Store，实际内容 24 个文件；上一版 total_files 22 与磁盘不符，已修正。"
+    },
+    "directory_tree": "Hazlett-Post-treatment problems/     # 本机 find 实数 24 个文件\n├── .codeocean/environment.json    # Code Ocean 胶囊配置\n├── .gitignore\n├── REPRODUCING.md                 # 要求 docker build + docker run --platform linux/amd64\n├── code/\n│   ├── run.R                      # 主控脚本\n│   ├── run                        # 可执行入口\n│   ├── application-1.R            # Liberia 社区警务 + SQF 示例\n│   ├── application-2.R            # Broockman-Kalla 示例\n│   ├── appendix-5-1.R             # 附录 5.1（grep 核验：不写出图文件）\n│   ├── functions.R                # TRACE 边界计算共用函数\n│   ├── liberia_cleaning.R         # Liberia 数据清洗\n│   ├── broockman_kalla_cleaning.R # BK 数据清洗\n│   ├── Verdana.ttf                # showtext 用字体\n│   └── LICENSE\n├── data/                          # 7 个数据文件（.dta / .RData / .csv）\n│   ├── LIB_MK4_processed_data_baseline_commlevel.dta\n│   ├── LIB_MK4_processed_data_endline.dta\n│   ├── LIB_MK4_sample.csv\n│   ├── broockman_kalla_clean.RData\n│   ├── broockman_kalla_replication_data.dta\n│   ├── liberia_cps.RData\n│   ├── sqf_fryer_2003_2013.Rdata\n│   └── LICENSE\n├── environment/\n│   └── Dockerfile                 # Docker 环境（**不是** conda yaml；上一版「conda env」描述失实，已撤正）\n└── metadata/\n    ├── README.md\n    └── metadata.yml",
+    "data_flow_diagram": "graph LR\n    A[Liberia raw .dta] -->|liberia_cleaning.R| B[liberia_cps.RData]\n    C[BK raw .dta] -->|broockman_kalla_cleaning.R| D[broockman_kalla_clean.RData]\n    E[sqf_fryer .Rdata] --> F[application-1.R Section 1]\n    B -->|application-1.R| G[../results/figure2.pdf + figure3a/b.pdf]\n    D -->|application-2.R| H[../results/figure4.pdf]\n    G --> I[run.log]",
+    "run_order": [
+      {
+        "step": 1,
+        "script": "code/liberia_cleaning.R",
+        "produces": "data/liberia_cps.RData",
+        "executed": false,
+        "skip_reason": "本次会话未执行（docs-only）；作者环境为 Docker linux/amd64，本机未构建"
+      },
+      {
+        "step": 2,
+        "script": "code/broockman_kalla_cleaning.R",
+        "produces": "data/broockman_kalla_clean.RData",
+        "executed": false,
+        "skip_reason": "本次会话未执行（docs-only）"
+      },
+      {
+        "step": 3,
+        "script": "code/application-1.R",
+        "produces": "../results/figure2.pdf、figure3a.pdf、figure3b.pdf（脚本真实写出路径，非上一版虚构的 outputs/Figure_A1.pdf）",
+        "executed": false,
+        "skip_reason": "本次会话未执行（docs-only）"
+      },
+      {
+        "step": 4,
+        "script": "code/application-2.R",
+        "produces": "../results/figure4.pdf",
+        "executed": false,
+        "skip_reason": "本次会话未执行（docs-only）"
+      },
+      {
+        "step": 5,
+        "script": "code/appendix-5-1.R",
+        "produces": "无图文件输出（grep 核验）",
+        "executed": false,
+        "skip_reason": "本次会话未执行（docs-only）"
+      }
+    ]
+  },
+  "environment": {
+    "os": "macOS 26.6.2（Darwin 25.6.0；本机真实版本）",
+    "language": "R",
+    "language_version": "4.5.3 Patched（本机版本；本次未运行任何 R 脚本）",
+    "packages": [
+      {
+        "name": "ggplot2",
+        "version": "未核验（依赖仅从代码 library() 读取，未执行）",
+        "required": true
+      },
+      {
+        "name": "tidyverse",
+        "version": "未核验（同上）",
+        "required": true
+      },
+      {
+        "name": "foreach",
+        "version": "未核验（同上）",
+        "required": true
+      },
+      {
+        "name": "fillpattern",
+        "version": "未核验（同上）",
+        "required": true,
+        "note": "Figure 2-4 粉色阴影区"
+      },
+      {
+        "name": "showtext",
+        "version": "未核验（同上；配 code/Verdana.ttf）",
+        "required": true
+      },
+      {
+        "name": "readstata13",
+        "version": "未核验（同上；读 .dta）",
+        "required": true
+      },
+      {
+        "name": "foreign",
+        "version": "未核验（同上）",
+        "required": true
+      },
+      {
+        "name": "data.table",
+        "version": "未核验（同上）",
+        "required": true
+      }
+    ],
+    "isolation": "作者提供 Code Ocean Docker 胶囊（environment/Dockerfile；REPRODUCING.md 要求 docker build 后 docker run --platform linux/amd64）；本次未构建、未运行。上一版「conda env（environment/ 下 yaml）」描述失实——该目录只有 Dockerfile。",
+    "random_seed": "作者代码 set.seed(123) / set.seed(234) / set.seed(5953921)（读取自代码，未执行；上一版「12345」失实，已撤正）",
+    "runtime_minutes": 0
+  },
+  "simulation_results": [],
+  "illustration_results": [
+    {
+      "name": "Illustration 1: Hypothetical demonstration (police-perceived race → police violence, SQF)",
+      "priority": "primary",
+      "status": "skipped",
+      "skip_reason": "本次会话未执行脚本（docs-only）。该示例对应原文 Table E2——位于在线附录，本地未保留该 PDF，故无原文截图兜底。",
+      "script": "code/application-1.R (Section 1)",
+      "data": "data/sqf_fryer_2003_2013.Rdata",
+      "output": "无（未执行；脚本真实写出路径为 ../results/ 下 figure*.pdf，本示例无独立图文件）",
+      "comparison": {
+        "match": "无法对照",
+        "diff_reason": "未执行，且对照表（Table E2）不在本地原文 PDF 中"
+      },
+      "notes": "Type 3「necessary condition mediator」情形——TRACE 点识别为 $E[Y(1) \\mid M(1)=1]$。原文报告 Black vs White 边界 6.1%–23.3%、Hispanic vs White 边界 6.7%–23.9%（数字抄录自原文，未经本次运行核验）。",
+      "figures": []
+    },
+    {
+      "name": "Illustration 2: Liberia community policing (Morse 2024 data)",
+      "priority": "primary",
+      "status": "skipped",
+      "skip_reason": "本次会话未执行脚本（docs-only）。原文 Figure 2–3 截图兜底如下。",
+      "script": "code/application-1.R (Section 2)",
+      "data": "data/liberia_cps.RData",
+      "output": "无（未执行；脚本应写出 ../results/figure2.pdf、figure3a.pdf、figure3b.pdf）",
+      "comparison": {
+        "match": "无法对照",
+        "diff_reason": "未执行，无本机产物可对照；原文数字见截图 caption"
+      },
+      "notes": "原文 p12 报告无假设 trimming bounds 对应点估计 −0.438 与 0.397；Figure 2 粉色阴影区为 TRACE(0) ≤ −0.229 的假设集合。上一版「[-0.438, 0.397] 与原文一致」系未运行即声称，已撤正为截图参照。",
+      "figures": [
+        {
+          "file": "Attachments/hazlett2026/figure2_shot.png",
+          "caption": "原文第 12 页 Figure 2：Liberia CWF 知晓为中介（outcome = mob violence）；绿点为无假设点边界 −0.438 / 0.397，粉色阴影为 TRACE(0) ≤ −0.229。",
+          "source": "原文截图"
+        },
+        {
+          "file": "Attachments/hazlett2026/figure3_shot.png",
+          "caption": "原文第 14 页 Figure 3：同一样本 outcome 换为报案犯罪数的 (a)/(b) 两个实施度量面板，结构同 Figure 2。",
+          "source": "原文截图"
+        }
+      ]
+    },
+    {
+      "name": "Illustration 3: Broockman-Kalla 2016 (transgender rights canvassing)",
+      "priority": "primary",
+      "status": "skipped",
+      "skip_reason": "本次会话未执行脚本（docs-only）。原文 Figure 4 截图兜底如下。",
+      "script": "code/application-2.R",
+      "data": "data/broockman_kalla_clean.RData",
+      "output": "无（未执行；脚本应写出 ../results/figure4.pdf）",
+      "comparison": {
+        "match": "无法对照",
+        "diff_reason": "未执行，无本机产物可对照"
+      },
+      "notes": "Type 2「mechanism of interest」情形。原文 p16 脚注 23 报告 ITT 0.271（原文主报告 CACE 0.36）；Figure 4 粉色阴影区标注 −0.369。上一版「TRCA bounds 与原表一致」系未运行即声称，已撤正。",
+      "figures": [
+        {
+          "file": "Attachments/hazlett2026/figure4_shot.png",
+          "caption": "原文第 16 页 Figure 4：BK 面对面游说实验，outcome = 政策支持；无假设边界交点标注 −0.369，ITT 0.271。",
+          "source": "原文截图"
+        }
+      ]
+    }
+  ],
+  "overall_assessment": {
+    "summary": "本次会话**未执行任何 hazlett 脚本**，verdict 如实标「未实际复现」。复现包本身完整（24 个文件：3 个 illustration 的 R 代码 + 全部数据 + Code Ocean Docker 胶囊），可读性核查结论：主控 run.R 明确、functions.R 集中定义 TRACE 边界计算、脚本真实写出路径为 ../results/figure2.pdf / figure3a.pdf / figure3b.pdf / figure4.pdf + run.log。上一版报告声称「3 个 illustration 全部跑通、conda env、seed 12345、输出 outputs/*.pdf」均无磁盘证据，已全部撤正。三个 illustration 以原文 Figure 2–4 截图兜底（Illustration 1 的对照表 Table E2 在在线附录，本地不可得）。",
+    "verdict": "未实际复现",
+    "limitations": [
+      "本次未运行：作者环境为 Docker linux/amd64 胶囊，macOS arm64 本机未构建",
+      "Illustration 1 的原文对照表（Table E2）位于在线附录，本地未保留，无法截图兜底",
+      "依赖清单仅从代码 library() 读取，版本未核验"
+    ],
+    "improvements_suggested": [
+      "建议作者在 REPRODUCING.md 增加非 Docker 路径（纯 R + renv 锁文件），降低 macOS 本机复现门槛",
+      "建议 functions.R 拆分为更小模块（trimming、monotonicity、bootstrap）",
+      "建议脚本末尾写 sessionInfo() 到 run.log，便于环境核验"
+    ]
+  },
+  "created": "2026-08-27",
+  "updated": "2026-08-28"
+}

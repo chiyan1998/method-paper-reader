@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/method-paper-reader/reading-note.schema.json",
+  "title": "MethodReadingNote",
+  "description": "方法论论文精读笔记的结构化事实源(method-paper-reader v1.0)。渲染契约见 assets/templates/reading-note.md。proof_appendix 为决策 13 锁定的 B 结构化数组。",
+  "type": "object",
+  "required": [
+    "schema_version", "citekey", "title", "authors", "year", "venue",
+    "methods", "contribution_focus", "status",
+    "abstract", "keywords", "field", "motivation",
+    "research_question", "literature_review",
+    "method_explanation", "research_design",
+    "results", "conclusion",
+    "proof_appendix", "related_works", "figures",
+    "created", "updated"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "citekey": {
+      "type": "string",
+      "pattern": "^[a-z]+[0-9]{4}[a-z]?$",
+      "description": "authoryear 小写,APSR/Better BibTeX 风格,如 fu2026"
+    },
+    "title": { "type": "string" },
+    "title_zh": { "type": "string", "description": "英文论文的中文译名;中文论文可省略" },
+    "authors": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "year": { "type": "integer" },
+    "venue": { "type": "string", "description": "期刊或工作论文系列" },
+    "doi": { "type": "string" },
+    "url": { "type": "string" },
+    "zotero_key": { "type": "string" },
+    "methods": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "方法标签:传统定性/定量方法标签与方法库条目名;贡献类型只写入 contribution_focus,不得混入本字段(不加 contribution_focus: 前缀)",
+      "minItems": 1
+    },
+    "contribution_focus": {
+      "type": "array",
+      "items": {
+        "enum": ["new_method", "new_evaluation", "new_process", "new_estimate"]
+      },
+      "minItems": 1,
+      "description": "贡献类型(决策 8/9):new_method 新方法 / new_evaluation 新评估方式 / new_process 新流程 / new_estimate 新估计。多 focus 用数组并存。"
+    },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "status": {
+      "enum": ["未读", "在读", "已读", "已复现"],
+      "description": "由 render_note.py 在工作流推进时自动写入(决策 10 末段)"
+    },
+    "rating": { "type": ["integer", "null"], "minimum": 1, "maximum": 5 },
+    "abstract": {
+      "type": "object",
+      "required": ["zh"],
+      "description": "笔记只渲染中文摘要;en 仅作存档",
+      "properties": {
+        "zh": { "type": "string" },
+        "en": { "type": "string" }
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["zh"],
+        "properties": {
+          "zh": { "type": "string" },
+          "en": { "type": "string" }
+        }
+      }
+    },
+    "field": {
+      "type": "string",
+      "description": "所属研究领域。直接给出定位结论(一两句)"
+    },
+    "motivation": {
+      "type": "string",
+      "description": "研究动机。连续段落,内容长时按 \\n\\n 分 2–4 个自然段;**决策 7 篇幅 25%(与文献综述合并)**。重点说明**作者为什么要讨论这个方法的问题**(决策 1+7),关键概念、核心论断用 **加粗**,英文术语用 *斜体*"
+    },
+    "research_question": {
+      "type": "string",
+      "description": "研究问题。用自然疑问句段落表述"
+    },
+    "literature_review": {
+      "type": "string",
+      "description": "文献综述与研究缺口。连续段落按 \\n\\n 分自然段:综述—缺口—填补。**与 motivation 合计占正文 25%**,重点说明既有方法在政治学实践中的弊端/不足/疑问/现象。**禁止理论框架和假设**(决策 1)"
+    },
+    "method_explanation": {
+      "type": "object",
+      "description": "新方法说明(决策 5)。替换 quant 的 theory_framework + hypotheses。**篇幅最重 32%**",
+      "required": ["method_name", "mechanism_logical", "key_innovation", "practical_guidelines"],
+      "properties": {
+        "method_name": {
+          "type": "string",
+          "description": "新方法的名称(作者命名 + 形式化定义 / 数学表达)"
+        },
+        "mechanism_logical": {
+          "type": "string",
+          "description": "方法的核心逻辑:为什么这样设计能解决问题(连续段落)"
+        },
+        "mechanism_mermaid": {
+          "type": "string",
+          "description": "[可选]方法逻辑图 mermaid 源码(**不含 ``` 围栏**,模板外侧包围栏)。mechanism_logical 含步骤/分支/递进结构时配一张;连续散文不强配。写法见 reading-guide:flowchart TD、节点 ≤20 字"
+        },
+        "key_innovation": {
+          "type": "string",
+          "description": "相对既有方法的 1–2 个关键差异点"
+        },
+        "core_assumptions": {
+          "type": "string",
+          "description": "[长篇专属,决策 5]方法依赖的关键假设清单,每条完整句子 + 数学表达"
+        },
+        "worked_example_or_proof_sketch": {
+          "type": "string",
+          "description": "[长篇专属,决策 5]作者给的例子或证明草图,把方法走一遍"
+        },
+        "pipeline_steps": {
+          "type": "string",
+          "description": "[决策 8 扩展,new_process 专属]端到端步骤分解:数据收集→清洗→估计→报告"
+        },
+        "benchmark_protocol": {
+          "type": "string",
+          "description": "[决策 8 扩展,new_evaluation 专属]评估协议 + 性能指标"
+        },
+        "practical_guidelines": {
+          "type": "string",
+          "description": "**必填**(决策 U7 + 二轮改进):提炼实际运用指南要点,渲染进 `> [!tip]` callout。3–8 条,每条以 **加粗短标题** 开头接说明,讲清楚'在什么场景用、怎么用、不能用的场景';总 300–900 字;值内用编号列表、条间换行分隔"
+        }
+      }
+    },
+    "research_design": {
+      "type": "object",
+      "description": "研究设计(决策 3)。**篇幅 20%**,方法-设计双峰之一",
+      "required": ["interface", "procedure"],
+      "properties": {
+        "interface": {
+          "type": "string",
+          "description": "[决策 3 a]新方法的输入/输出/适用边界:什么场景用得上、什么场景用不上、要什么输入数据、产出什么估计量"
+        },
+        "procedure": {
+          "type": "string",
+          "description": "[决策 3 b]新方法的实施流程/步骤分解:伪代码、estimate 的具体形式、关键 tuning 参数、收敛性/计算成本"
+        },
+        "procedure_mermaid": {
+          "type": "string",
+          "description": "[可选]实施流程图 mermaid 源码(**不含 ``` 围栏**,模板外侧包围栏),与 procedure 的 Step 分解对应:flowchart TD、节点 ≤20 字、回环/分支画回对应节点。写法见 reading-guide"
+        },
+        "design_rationale": {
+          "type": "string",
+          "description": "[决策 3 c,长篇专属]新方法 vs 既有方法的设计对比:为什么这样设计、关键差异、作者做出的 trade-off"
+        }
+      }
+    },
+    "results": {
+      "type": "object",
+      "description": "结果(决策 1+7)。**篇幅最轻 10%**,以图为主",
+      "required": ["blocks"],
+      "properties": {
+        "blocks": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "required": ["target", "finding"],
+            "properties": {
+              "target": { "type": "string", "description": "对应的原文图表" },
+              "finding": { "type": "string", "description": "核心发现,必须带具体数字" },
+              "interpretation": { "type": "string" },
+              "figure_file": { "type": "string" },
+              "figure_caption": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "proof_appendix": {
+      "type": "object",
+      "description": "**决策 13 锁定的 B 结构化数组**。数理论文 deep-dive 附录(决策 6/12/13)",
+      "required": ["toc", "blocks"],
+      "properties": {
+        "toc": {
+          "type": "array",
+          "description": "目录索引,每条对应一条证明 block",
+          "items": {
+            "type": "object",
+            "required": ["label", "anchor", "type"],
+            "properties": {
+              "label": { "type": "string", "description": "如 Theorem 1 / Proposition 2 / Lemma 3 / Remark 1" },
+              "anchor": { "type": "string", "description": "MD 锚点,如 thm1" },
+              "type": { "enum": ["Theorem", "Proposition", "Lemma", "Remark", "Corollary", "Definition", "Example"] },
+              "original_page": { "type": ["integer", "null"] }
+            }
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "description": "每条证明一个 block,**单条 explanation 硬上限 2000 字**(决策 12)",
+          "items": {
+            "type": "object",
+            "required": ["label", "anchor", "type", "explanation"],
+            "properties": {
+              "label": { "type": "string" },
+              "anchor": { "type": "string" },
+              "type": { "enum": ["Theorem", "Proposition", "Lemma", "Remark", "Corollary", "Definition", "Example"] },
+              "original_page": { "type": ["integer", "null"] },
+              "statement": { "type": "string", "description": "作者原文 Theorem 文字" },
+              "original_latex": { "type": "string", "description": "原文 LaTeX 表达式(可选,格式 1 时填,格式 2 时为空)" },
+              "explanation": {
+                "type": "string",
+                "description": "**讲解,2000 字硬上限(决策 12)**。'讲解者'口吻:这一步在干什么、为什么需要这一步、直觉上等价于什么"
+              },
+              "key_steps": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "关键步骤列表(可选)"
+              },
+              "intuition": {
+                "type": "string",
+                "description": "一句话直觉(可选)"
+              },
+              "source_skill": {
+                "type": "string",
+                "description": "讲解来源:internal / formula-derivation / proof-checker(决策 4 C 方案)"
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "模型自评置信度,低于 0.6 触发降级(决策 4 U3)"
+              }
+            }
+          }
+        }
+      }
+    },
+    "conclusion": {
+      "type": "string",
+      "description": "结论与启示。连续段落,理论 + 现实层面自然衔接。**篇幅 8%**"
+    },
+    "related_works": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["citekey", "relation"],
+        "properties": {
+          "citekey": { "type": "string" },
+          "relation": {
+            "enum": ["本文引用", "引用本文", "同议题", "方法相同", "其他"]
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "type", "file", "section"],
+        "properties": {
+          "label": { "type": "string" },
+          "type": { "enum": ["figure", "table"] },
+          "file": { "type": "string" },
+          "section": {
+            "enum": ["动机", "综述", "新方法", "设计", "结果", "结论", "附录"],
+            "description": "method-paper-reader 扩展了'新方法'和'附录'两节"
+          },
+          "page": { "type": "integer" },
+          "caption": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "replication_link": {
+      "type": ["string", "null"],
+      "description": "对应方法复现报告的 wikilink 目标(无则为 null)"
+    },
+    "created": { "type": "string", "format": "date" },
+    "updated": { "type": "string", "format": "date" }
+  }
+}

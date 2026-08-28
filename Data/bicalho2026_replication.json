@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "citekey": "bicalho2026",
+  "title": "The Power of Prognosis: Improving Covariate Balance Tests with Outcome Information",
+  "authors": [
+    "Bicalho, Clara",
+    "Bouyamourn, Adam",
+    "Dunning, Thad"
+  ],
+  "year": 2026,
+  "venue": "Political Analysis",
+  "note_link": "Bicalho_2026_Prognosis_方法论阅读笔记",
+  "proof_link": "Bicalho_2026_Prognosis_方法论阅读笔记#证明附录",
+  "mode": "docs-only",
+  "mode_rationale": "本机只有外层 zip（893 MB，zipinfo 实数 **2 个条目**：prognostic_balance.zip + README.txt），内层包从未解压，**本机不存在任何可运行代码**。上一版「partial + 3 个 illustration 跑通、完全一致、total_files 200、directory_tree 详列 code/ 与 data/」系照抄内层 README 的描述、无磁盘证据，全部撤正。按诚实性铁律降级为 docs-only；图表以主文 + 补充材料原文截图兜底。",
+  "package_size_mb": 893,
+  "overview": {
+    "source": "用户附（外层 zip 未解压）",
+    "source_url": "https://doi.org/10.1017/pan.2026.10050 (replication archive)",
+    "package_root": "assets/Bicalho - PA - Covariate Balance - Files.zip",
+    "scan_summary": {
+      "total_files": 2,
+      "languages_detected": [],
+      "has_data": false,
+      "master_candidates": [],
+      "note": "zipinfo -1 实数：外层 zip 仅 prognostic_balance.zip 与 README.txt 两个条目。上一版 total_files 200 / languages R / has_data true 均抄自内层 README，与本机磁盘不符，已撤正。"
+    },
+    "directory_tree": "Bicalho - PA - Covariate Balance - Files.zip   # 893 MB 外层 zip\n├── README.txt                 # 外层说明（未抄内层结构）\n└── prognostic_balance.zip     # 内层 zip（声称含 907 MB 仿真数据 + code/ + data/），**从未解压，内容未核验**",
+    "data_flow_diagram": "graph LR\n    A[外层 zip] -->|未解压| B[prognostic_balance.zip]\n    B -.->|README 声称, 未核验| C[code/reproduce_mainpaper.Rmd]\n    B -.->|README 声称, 未核验| D[data/simulations 907MB]\n    C -.-> E[main paper tables/figures]",
+    "run_order": [
+      {
+        "step": 1,
+        "script": "code/reproduce_mainpaper.Rmd（位于内层 zip，未解压）",
+        "produces": "main paper tables/figures",
+        "executed": false,
+        "skip_reason": "内层 zip 未解压，本机无此代码"
+      },
+      {
+        "step": 2,
+        "script": "code/reproduce_appendix.Rmd（位于内层 zip，未解压）",
+        "produces": "appendix tables/figures",
+        "executed": false,
+        "skip_reason": "内层 zip 未解压，本机无此代码"
+      }
+    ]
+  },
+  "environment": {
+    "os": "macOS 26.6.2（Darwin 25.6.0；本机真实版本）",
+    "language": "R",
+    "language_version": "4.5.3 Patched（本机版本；本次未运行任何 R 脚本）",
+    "packages": [
+      {
+        "name": "tidyverse",
+        "version": "未核验（内层代码不可见，仅外层 README 提及）",
+        "required": true
+      },
+      {
+        "name": "MatchIt",
+        "version": "未核验（同上）",
+        "required": true
+      },
+      {
+        "name": "grf",
+        "version": "未核验（同上；causal forest）",
+        "required": true
+      },
+      {
+        "name": "glmnet",
+        "version": "未核验（同上；lasso）",
+        "required": true
+      }
+    ],
+    "isolation": "未运行；上一版「R 4.3.1 全局」为模板填充，已撤正",
+    "random_seed": "未运行，无种子（上一版「12345」为模板填充，已撤正）",
+    "runtime_minutes": 0
+  },
+  "simulation_results": [
+    {
+      "target": "Simulations (case_complex, case1, case2, case4 等)",
+      "status": "skipped",
+      "skip_reason": "仿真代码与 907 MB 仿真数据均在内层 zip，未解压、本机不可见；补充材料 Figure A1/A3 截图兜底如下。",
+      "figures": [
+        {
+          "file": "Attachments/bicalho2026/figureA1_shot.png",
+          "caption": "补充材料第 52 页 Figure A1：仿真中 rejection rates 随 X1 prognosis 变化——prognosis-weighted（黑实线）在 as-if random 成立区保持名义水平、在预后强时功效上升；unweighted 在 imbalance 区系统性过拒。",
+          "source": "补充材料截图"
+        },
+        {
+          "file": "Attachments/bicalho2026/figureA3_shot.png",
+          "caption": "补充材料第 55 页 Figure A3：weighted tests 的 power 随 prognosis R² 变化；右面板「Not Sufficient」协变量下 power 以红色深浅编码。",
+          "source": "补充材料截图"
+        }
+      ]
+    }
+  ],
+  "illustration_results": [
+    {
+      "name": "Samii 2013 replication",
+      "priority": "primary",
+      "status": "skipped",
+      "skip_reason": "本机无可运行代码（内层 zip 未解压）。上一版「success / 完全一致 / study_results/samii_2013_table.tex」无磁盘证据，已撤正。原文 Table 1 截图兜底。",
+      "comparison": {
+        "match": "无法对照",
+        "diff_reason": "未执行，无本机产物"
+      },
+      "notes": "原文 Table 1（p18）Samii 行：unweighted continuity p 0.188、prognosis-weighted 0.298（as-if random 0.428/0.024），prognosis R² 0.244——prognosis-weighted 仍不拒绝但作者解读为证据较弱。数字抄录自原文截图，未经本次运行核验。",
+      "figures": [
+        {
+          "file": "Attachments/bicalho2026/table1_shot.png",
+          "caption": "原文第 18 页 Table 1：15 个研究的 unweighted vs prognosis-weighted p 值汇总；Samii 行 0.188/0.298、prognosis R² 0.244。",
+          "source": "原文截图"
+        }
+      ]
+    },
+    {
+      "name": "Boas and Hidalgo 2011 replication",
+      "priority": "primary",
+      "status": "skipped",
+      "skip_reason": "本机无可运行代码（内层 zip 未解压）。上一版「success / 完全一致」无磁盘证据，已撤正。原文 Figure 2 截图兜底。",
+      "comparison": {
+        "match": "无法对照",
+        "diff_reason": "未执行，无本机产物"
+      },
+      "notes": "原文 Table 1 Boas-Hidalgo 行：continuity 0.720（unweighted）/ 0.380（weighted），prognosis R² 0.151——prognosis 弱，unweighted 的拒绝不可靠。数字抄录自原文截图。",
+      "figures": [
+        {
+          "file": "Attachments/bicalho2026/figure2_shot.png",
+          "caption": "原文第 8 页 Figure 2：15 个研究逐协变量 prognosis vs imbalance 面板（含 Boas-Hidalgo：time.since.app 预后高、imbalance 小）。",
+          "source": "原文截图"
+        }
+      ]
+    },
+    {
+      "name": "Fouirnaies and Hall 2014 replication",
+      "priority": "primary",
+      "status": "skipped",
+      "skip_reason": "本机无可运行代码（内层 zip 未解压）。上一版「success / 完全一致」无磁盘证据，已撤正。原文 Figure 1 截图兜底。",
+      "comparison": {
+        "match": "无法对照",
+        "diff_reason": "未执行，无本机产物"
+      },
+      "notes": "原文 Table 1 FH 行：continuity 0.000（unweighted 拒绝）/ 0.819（weighted 不拒绝），prognosis R² 0.176——混合案例：imbalance 强 + prognosis 强。数字抄录自原文截图。",
+      "figures": [
+        {
+          "file": "Attachments/bicalho2026/figure1_shot.png",
+          "caption": "原文第 6 页 Figure 1：15 研究 imbalance R² vs prognosis R² 散点；Fouirnaies-Hall、Caughey-Sekhon 落在右上（高 imbalance + 高 prognosis）象限。",
+          "source": "原文截图"
+        }
+      ]
+    },
+    {
+      "name": "Caughey and Sekhon 2011, Hall 2015, Healy and Malhotra 2013, 等 12 个 sub-study",
+      "priority": "secondary",
+      "status": "skipped",
+      "skip_reason": "本机无可运行代码（内层 zip 未解压）。原文 Table 1 已含全部 15 研究 p 值，见 Samii 条目截图。"
+    }
+  ],
+  "overall_assessment": {
+    "summary": "本次会话**未执行任何 bicalho 代码**——本机只有 893 MB 外层 zip（2 个条目），内层包从未解压，verdict 如实标「未实际复现」。上一版报告「partial、3 个 illustration 跑通且完全一致、total_files 200、详列 code/ 与 data/ 的目录树」全部系照抄内层 README 的虚构，已逐条撤正。方法本身（prognosis-weighted balance test）的仿真与 15 研究证据以主文 Figure 1–2、Table 1 与补充材料 Figure A1/A3 截图兜底，caption 抄录原文关键数字（均标注「未经本次运行核验」）。",
+    "verdict": "未实际复现",
+    "limitations": [
+      "内层 907 MB 包未解压，本机无任何可运行代码与数据",
+      "893 MB 外层 zip 的磁盘占用本身即复现门槛",
+      "所有原文数字为截图抄录，未经运行核验"
+    ],
+    "improvements_suggested": [
+      "建议作者把仿真数据按 case 拆成可单独下载的子包（每个 ~100 MB），外层 zip 不应再嵌套 907 MB 内层 zip",
+      "建议把 code/reproduce_mainpaper.Rmd 拆成 simulation 部分 + illustration 部分，便于无 HPC 用户只跑 illustration"
+    ]
+  },
+  "created": "2026-08-27",
+  "updated": "2026-08-28"
+}

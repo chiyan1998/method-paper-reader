@@ -1,0 +1,81 @@
+{
+  "scan": {
+    "root": "assets/Fu2026Files",
+    "total_files": 11,
+    "total_bytes": 847768,
+    "by_category": {
+      "r": [
+        {
+          "path": "programs/code.R",
+          "bytes": 9458
+        }
+      ],
+      "data": [
+        {
+          "path": "data/articles.RData",
+          "bytes": 1966
+        }
+      ],
+      "docs": [
+        {
+          "path": "00_README.html",
+          "bytes": 633531
+        },
+        {
+          "path": "codebook.pdf",
+          "bytes": 132681
+        },
+        {
+          "path": "outputs/Figure_A11.pdf",
+          "bytes": 13156
+        },
+        {
+          "path": "outputs/Figure_A2.pdf",
+          "bytes": 12131
+        },
+        {
+          "path": "outputs/Figure_A3.pdf",
+          "bytes": 12368
+        },
+        {
+          "path": "outputs/Figure_A4.pdf",
+          "bytes": 15553
+        },
+        {
+          "path": "outputs/Figure_A5.pdf",
+          "bytes": 16002
+        },
+        {
+          "path": "outputs/Table_1.tex",
+          "bytes": 420
+        },
+        {
+          "path": "outputs/Table_A1.tex",
+          "bytes": 502
+        }
+      ]
+    },
+    "languages_detected": [
+      "r"
+    ],
+    "master_candidates": [],
+    "run_order_hints": [],
+    "readme": null,
+    "readme_excerpt": "",
+    "all_text_for_assessment": "\n# Replication code for Fu and Slough, 202X APSR \n# Jiawei Fu and Tara Slough \n# December 2, 2025 \nrm(list = ls())\n\nsetwd() # set file path to replication archive\n\nset.seed(416) # controls randomness for Monte Carlo simulation and sampling\n\n\n# Load dependencies\nrequire(\"pacman\") # 0.5.1\npacman::p_load(dplyr,  # 1.1.4\n               ggplot2, # 4.0.0\n               randomizr, # 1.0.0\n               estimatr, # 1.0.4\n               tidyr, #1.3.1\n               stringr, # 1.5.1\n               xtable #1.8-4\n               )\n\n# Description of AJPS, APSR, and JoP articles (Tables 1 and A1) -----------\n\nload(\"data/articles.RData\")\n\n# Table 1\ntab_1 <- articles %>%\n  group_by(journal)%>%\n  summarise(\"Total\" = n(),\n            \"Quantitative empirical\" = sum(quant_emp==1),\n            \"Reporting HTEs\" = sum(reports_htes==1),\n            \"Pr(Report HTEs|Quant.empirical)\" = round(mean(reports_htes[quant_emp==1]==1),2),\n            \"Pr(Mechanism test|Report HTE)\" = round(mean(mech_test[reports_htes==1]==1),2),\n            \"Pr(In abstract|Mech. test)\" = round(mean(in_abstract[mech_test==1]==1),2)\n            )\n\ntab_1 <- rbind(tab_1,c(\"Total\",colSums(tab_1[,2:4]),round(colSums(tab_1[,5:7])/3,2)))\n\n# the following generates table 1\nprint(xtable(tab_1), include.rownames = F)\n\n# Table A1\ntab_A1_tmp1 <- articles %>%\n  group_by(research_design,journal)%>%\n  summarise(\"Total\" = n())%>%\n  pivot_wider(names_from = journal, values_from = \"Total\")\ncolnames(tab_A1_tmp1)[-1] <- str_c(colnames(tab_A1_tmp1)[-1],\"_total\")\n\ntab_A1_tmp2 <- articles %>%\n  group_by(research_design,journal)%>%\n  summarise(\"Pr(Report HTEs as mechanism test)\" = round(mean(mech_test==1 & reports_htes==1),2))%>%\n  pivot_wider(names_from = journal, values_from = \"Pr(Report HTEs as mechanism test)\")\ncolnames(tab_A1_tmp2)[-1] <- str_c(colnames(tab_A1_tmp1)[-1],\"_hte\")\n\ntab_A1 <- cbind(tab_A1_tmp1[c(2,3,4,6,7),],tab_A1_tmp2[c(2,3,4,6,7),-1])\ntab_A1$\"Weigted average\" <- round(rowSums(tab_A1[,2:4]*tab_A1[,5:7])/rowSums(tab_A1[,2:4]),2)\n\n# the following generates table 1a, which we edit slightly for clarity\nprint(xtable(tab_A1), include.rownames = F)\n\n# Monte Carlo Simulation (Figures A2-A5) ----------------------------------\n\n# This function extracts the interaction coefficicients are estimates of the difference in CATEs\nget_intxn_coefs <- function(model){\n  terms <- grep(names(model$coef), pattern = \"Z:\")\n  names <- names(model$coef)[terms]\n  coefs <- model$coef[terms]\n  Tstats <- summary(model)$coef[terms,3]\n  names(coefs) <- paste0(names, \"_coef\")\n  names(Tstats) <- paste0(names, \"_Tstats\")\n  return(c(coefs, Tstats))\n}\n\ndif_cates <- function(eps_mean, \n                      Nobs){\n  # Generates data consistent with DGP described in Section A3.3\n  a <- complete_ra(Nobs, conditions = c(-1, 0, 1))\n  a.factor <- factor(a, levels = c(-1, 0, 1))\n  lambda <- runif(Nobs)\n  Z <- complete_ra(Nobs)\n  epsilon <- rnorm(Nobs, eps_mean, 1)\n  Y1 <- - lambda * Z + a + epsilon\n  Y2 <- 1 * (Y1 > 0)\n  \n  # Estimators of difference in CATEs from equations A1 and A2\n  m1 <- lm_robust(Y1 ~ Z * (lambda + a))\n  m2 <- lm_robust(Y2 ~ Z * (lambda + a))\n  m3 <- lm_robust(Y1 ~ Z * (lambda + a.factor))\n  m4 <- lm_robust(Y2 ~ Z * (lambda + a.factor))\n  \n  out <- unlist(lapply(list(m1, m2, m3, m4), FUN = get_intxn_coefs))\n  \n  coefs <- out[grep(names(out), pattern = \"_coef\")]\n  det <- 1 * (abs(out[grep(names(out), pattern = \"_Tstat\")]) > 1.96)\n  return(c(coefs, det))\n}\n\ndo_sims <- function(eps_mean, Nobs){\n  reps <- replicate(n = 5e3, expr = dif_cates(eps_mean = eps_mean,\n                                              Nobs = Nobs))\n  \n  return(apply(reps, 1, mean))\n}\n\n# Generate parameters for simulation\neps_mean = qnorm(1:9/10, mean = 0, 1) + .25\nNobs = c(100, 500, 1e3)\ngrid <- expand.grid(eps_mean, Nobs)\n\n# Conduct simulation\nout <- mapply(do_sims,\n              eps_mean = grid$Var1,\n              Nobs = grid$Var2)\n\na <- data.frame(dv = c(rep(c(\"Y1\", \"Y2\"), each = 2),\n                       rep(c(\"Y1\", \"Y2\"), each = 3)),\n                term = c(rep(c(\"Z * lambda\", \"Z * a\"), 2),\n                         rep(c(\"Z * lambda\", \"Z * independent\", \"Z * aligned\"), 2)),\n                ff = c(rep(\"Linear\", 4), rep(\"Factor\", 6)))\n\nests <- cbind(merge(a, grid), out = as.vector(out[1:10,])) %>%\n  mutate(qoi = \"Estimate\")\npower <- cbind(merge(a, grid), out = as.vector(out[11:20,])) %>%\n  mutate(qoi = \"Power\")\n\n\n## Figure A2\nfig_a2 <- ests %>%\n  filter(ff== \"Linear\") %>%\n  mutate(inc_support =(rep(rep(1:9/10, each = 4), 3)),\n         term = ifelse(term == \"Z * lambda\", \"c %*% lambda\", \"c %*% a\"),\n         term = factor(term, levels = c(\"c %*% lambda\", \"c %*% a\")),\n         dv = ifelse(dv == \"Y1\", \"y[1]: Utility\", \"y[2]: `Vote choice`\")) %>%\n  ggplot(aes(x = inc_support, y = out, \n             col = as.factor(Var2))) +\n  facet_grid(dv ~ term, scales = \"free\", labeller=label_parsed) + \n  geom_point() + \n  geom_line() + \n  geom_hline(yintercept = 0, lty = 3) + \n  theme_bw() + \n  scale_x_continuous(\"Average incumben"
+  },
+  "assess": {
+    "mode": "full",
+    "missing": [
+      "无 README 或说明文档"
+    ],
+    "blockers": [],
+    "suggest_actions": [
+      "尝试自行检索作者主页或开放数据仓库"
+    ],
+    "size_mb": 0.8,
+    "has_code": true,
+    "has_data": true,
+    "unreplicable_patterns_found": 0
+  }
+}
